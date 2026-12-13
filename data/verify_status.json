@@ -1,0 +1,28 @@
+{
+  "ok": false,
+  "reason": "verified 1 < 2; kept previous",
+  "at": "2026-12-13T03:50:27.223Z",
+  "candidates": 21,
+  "prefilterPassed": 9,
+  "tested": 9,
+  "verified": 1,
+  "selected": 4,
+  "keptUntested": 7,
+  "minRequired": 2,
+  "samples": {
+    "movie": "550",
+    "tv": "1399",
+    "season": "1",
+    "episode": "1"
+  },
+  "coverage": {
+    "movie": 1,
+    "tv": 1
+  },
+  "whitelist": [
+    "cinezo",
+    "vidlink",
+    "vidsrcvip",
+    "vidfast"
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "updatedAt": "2026-12-13T03:50:03.385Z",
+  "count": 21,
+  "candidates": [
+    {
+      "id": "cinezo",
+      "name": "Cinezo Live",
+      "movie": "https://player.cinezo.live/embed/movie/{id}",
+      "tv": "https://player.cinezo.live/embed/tv/{id}/{s}/{e}",
+      "source": "seed"
+    },
+    {
+      "id": "helium",
+      "name": "Helium Multi-Lang",
+      "movie": "https://helium.mov/embed/movie/{id}",
+      "tv": "https://helium.mov/embed/tv/{id}/{s}/{e}",
+      "source": "seed"
+    },
+    {
+      "id": "vidlink",
+      "name": "VidLink Pro",
+      "movie": "https://vidlink.pro/movie/{id}",
+      "tv": "https://vidlink.pro/tv/{id}/{s}/{e}?autoplay=true",
+      "source": "seed"
+    },
+    {
+      "id": "vidsrcvip",
+      "name": "VidSrc TO VIP",
+      "movie": "https://vidsrc.to/embed/movie/{id}",
+      "tv": "https://vidsrc.to/embed/tv/{id}/{s}/{e}",
+      "source": "seed"
+    },
+    {
+      "id": "vidfast",
+      "name": "VidFast",
+      "movie": "https://vidfast.vc/movie/{id}",
+      "tv": "https://vidfast.vc/tv/{id}/{s}/{e}?autoPlay=true",
+      "source": "seed"
+    },
+    {
+      "id": "vidbolt",
+      "name": "VidBolt",
+      "movie": "https://vidbolt.pro/embed/movie/{id}",
+      "tv": "https://vidbolt.pro/embed/tv/{id}/{s}/{e}",
+      "source": "seed"
+    },
+    {
+      "id": "vidsrc",
+      "name": "VidSrc",
+      "movie": "https://vidsrc.xyz/embed/movie/{id}",
+      "tv": "https://vidsrc.xyz/embed/tv/{id}/{s}/{e}",
+      "source": "seed"
+    },
+    {
+      "id": "multiembed",
+      "name": "MultiEmbed",
+      "movie": "https://multiembed.mov/?video_id={id}&tmdb=1",
+      "tv": "https://multiembed.mov/?video_id={id}&tmdb=1&s={s}&e={e}",
+      "source": "seed"
+    },
+    {
+      "id": "embed2",
+      "name": "2Embed",
+      "movie": "https://www.2embed.cc/embed/{id}",
+      "tv": "https://www.2embed.cc/embedtv/{id}&s={s}&e={e}",
+      "source": "seed"
+    },
+    {
+      "id": "vidcore",
+      "name": "VidCore",
+      "movie": "https://vidcore.net/embed/movie/{id}",
+      "tv": "https://vidcore.net/embed/tv/{id}/{s}/{e}",
+      "source": "seed"
+    },
+    {
+      "id": "vidbinge",
+      "name": "VidBinge",
+      "movie": "https://vidbinge.dev/embed/movie/{id}",
+      "tv": "https://vidbinge.dev/embed/tv/{id}/{s}/{e}",
+      "source": "seed"
+    },
+    {
+      "id": "vidnest",
+      "name": "VidNest",
+      "movie": "https://vidnest.fun/movie/{id}",
+      "tv": "https://vidnest.fun/tv/{id}/{s}/{e}",
+      "source": "seed"
+    },
+    {
+      "id": "vidup",
+      "name": "Vidup",
+      "movie": "https://vidup.to/embed/movie/{id}",
+      "tv": "https://vidup.to/embed/tv/{id}/{s}/{e}",
+      "source": "seed"
+    },
+    {
+      "id": "videasy",
+      "name": "Videasy",
+      "movie": "https://player.videasy.net/movie/{id}",
+      "tv": "https://player.videasy.net/tv/{id}/{s}/{e}",
+      "source": "seed"
+    },
+    {
+      "id": "vidsrcicu",
+      "name": "VidSrc ICU",
+      "movie": "https://vidsrc.icu/embed/movie/{id}",
+      "tv": "https://vidsrc.icu/embed/tv/{id}/{s}/{e}",
+      "source": "seed"
+    },
+    {
+      "id": "moviesapi",
+      "name": "MoviesAPI",
+      "movie": "https://moviesapi.club/movie/{id}",
+      "tv": "https://moviesapi.club/tv/{id}-{s}-{e}",
+      "source": "seed"
+    },
+    {
+      "id": "embedsu",
+      "name": "Embed.su",
+      "movie": "https://embed.su/embed/movie/{id}",
+      "tv": "https://embed.su/embed/tv/{id}/{s}/{e}",
+      "source": "seed"
+    },
+    {
+      "id": "vidfastpro",
+      "name": "vidfast.pro",
+      "movie": "https://vidfast.pro/movie/{id}",
+      "tv": "https://vidfast.pro/tv/{id}/{s}/{e}",
+      "source": "discovered"
+    },
+    {
+      "id": "videasynet",
+      "name": "videasy.net",
+      "movie": "https://videasy.net/movie/{id}",
+      "tv": "https://videasy.net/tv/{id}/{s}/{e}",
+      "source": "discovered"
+    },
+    {
+      "id": "vidsyncxyz",
+      "name": "vidsync.xyz",
+      "movie": "https://vidsync.xyz/movie/{id}",
+      "tv": "https://vidsync.xyz/tv/{id}/{s}/{e}",
+      "source": "discovered"
+    },
+    {
+      "id": "vidlinkpro",
+      "name": "vidlink.pro",
+      "movie": "https://vidlink.pro/movie/{id}",
+      "tv": "https://vidlink.pro/tv/{id}/{s}/{e}",
+      "source": "discovered"
+    }
+  ]
+}
