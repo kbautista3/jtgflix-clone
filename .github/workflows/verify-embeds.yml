@@ -43,6 +43,8 @@ jobs:
           MAX_SERVERS: '20'
           BROWSER_WAIT_MS: '4500'
           CLICK_WAIT_MS: '2500'
+          SAMPLE_MOVIE_IDS: '550,27205,693134'
+          SAMPLE_TV_IDS: '1399,94997'
         run: node tools/verify-embeds.js
 
       - name: Validate servers.json

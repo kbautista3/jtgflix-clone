@@ -1,16 +1,23 @@
 {
   "ok": true,
-  "at": "2026-12-13T04:09:45.090Z",
+  "at": "2026-12-13T04:28:07.325Z",
   "candidates": 21,
   "prefilterPassed": 11,
   "tested": 11,
   "verified": 3,
   "selected": 5,
   "keptUntested": 5,
-  "minRequired": 2,
+  "minRequired": 1,
   "samples": {
-    "movie": "550",
-    "tv": "1399",
+    "movies": [
+      "550",
+      "27205",
+      "693134"
+    ],
+    "tvs": [
+      "1399",
+      "94997"
+    ],
     "season": "1",
     "episode": "1"
   },

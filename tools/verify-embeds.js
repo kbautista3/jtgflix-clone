@@ -18,8 +18,10 @@ const CAND = path.join(ROOT, 'data', 'candidates.json');
 const VERIFIED = path.join(ROOT, 'data', 'verified.json');
 const STATUS = path.join(ROOT, 'data', 'verify_status.json');
 
-const MOVIE_ID = process.env.SAMPLE_MOVIE_ID || '550';       // Fight Club
-const TV_ID = process.env.SAMPLE_TV_ID || '1399';            // Game of Thrones
+const MOVIE_IDS = String(process.env.SAMPLE_MOVIE_IDS || process.env.SAMPLE_MOVIE_ID || '550,27205')
+  .split(',').map((s) => s.trim()).filter(Boolean);
+const TV_IDS = String(process.env.SAMPLE_TV_IDS || process.env.SAMPLE_TV_ID || '1399')
+  .split(',').map((s) => s.trim()).filter(Boolean);
 const SEASON = process.env.SAMPLE_SEASON || '1';
 const EPISODE = process.env.SAMPLE_EPISODE || '1';
 const MAX_TEST = Number(process.env.MAX_CANDIDATES || 60);
@@ -109,7 +111,7 @@ async function testOne(ctx, url) {
   await Promise.all(Array.from({ length: 12 }, async () => {
     while (pi < all.length) {
       const it = all[pi++];
-      if (await prefilter(fill(it.movie, MOVIE_ID))) survivors.push(it);
+      if (await prefilter(fill(it.movie, MOVIE_IDS[0]))) survivors.push(it);
     }
   }));
   // 白名单强制进入
@@ -129,12 +131,21 @@ async function testOne(ctx, url) {
   await Promise.all(Array.from({ length: MAX_CONC }, async () => {
     while (idx < survivors.length) {
       const it = survivors[idx++];
-      const mv = await testOne(ctx, fill(it.movie, MOVIE_ID));
-      let tv = { ok: false };
-      // movie 通过才测 tv，节省时间
-      if (mv.ok) tv = await testOne(ctx, fill(it.tv, TV_ID, SEASON, EPISODE));
-      const playsOn = [mv.ok ? 'movie' : null, tv.ok ? 'tv' : null].filter(Boolean);
-      const latencyMs = Math.min(mv.latencyMs || 9e9, tv.latencyMs || 9e9);
+      let movieOk = false, tvOk = false, latencyMs = 9e9;
+      // 多热门样本：任一 movie 样本出画面即算 movie 可用（降低单片源误杀）
+      for (const mid of MOVIE_IDS) {
+        const r = await testOne(ctx, fill(it.movie, mid));
+        latencyMs = Math.min(latencyMs, r.latencyMs || 9e9);
+        if (r.ok) { movieOk = true; break; }
+      }
+      if (movieOk) {
+        for (const tid of TV_IDS) {
+          const r = await testOne(ctx, fill(it.tv, tid, SEASON, EPISODE));
+          latencyMs = Math.min(latencyMs, r.latencyMs || 9e9);
+          if (r.ok) { tvOk = true; break; }
+        }
+      }
+      const playsOn = [movieOk ? 'movie' : null, tvOk ? 'tv' : null].filter(Boolean);
       results.set(it.id, { ok: playsOn.length > 0, playsOn, latencyMs });
       console.log((playsOn.length ? 'OK   ' : 'no   ') + String(it.name).slice(0, 18).padEnd(18) + ' [' + playsOn.join(',') + '] ' + (isFinite(latencyMs) ? latencyMs + 'ms' : ''));
     }
@@ -150,7 +161,7 @@ async function testOne(ctx, url) {
     verified.push({
       id: it.id,
       name: it.name,
-      enabled: true,
+      enabled: !!r.ok, // 只有本轮真实出画面的才默认启用（界面干净）
       verified: !!r.ok,
       movie: it.movie,
       tv: it.tv,
@@ -166,7 +177,7 @@ async function testOne(ctx, url) {
   const testedIds = new Set(survivors.map((s) => s.id));
   const keptUntested = (prev.sources || [])
     .filter((s) => s && s.id && s.movie && s.tv && !testedIds.has(s.id))
-    .map((s) => ({ ...s, enabled: true }));
+    .map((s) => ({ ...s, enabled: false, verified: false, playsOn: [] })); // 本轮没测到 -> 不启用且不宣称可用
   const finalSources = [
     ...selected,
     ...keptUntested.filter((s) => !selected.find((x) => x.id === s.id)),
@@ -185,7 +196,7 @@ async function testOne(ctx, url) {
     selected: selected.length,
     keptUntested: finalSources.length - selected.length,
     minRequired: MIN_VERIFIED,
-    samples: { movie: MOVIE_ID, tv: TV_ID, season: SEASON, episode: EPISODE },
+    samples: { movies: MOVIE_IDS, tvs: TV_IDS, season: SEASON, episode: EPISODE },
     coverage,
     whitelist: WHITELIST,
   };

@@ -1,20 +1,17 @@
 {
-  "updatedAt": "2026-12-13T04:09:45.090Z",
+  "updatedAt": "2026-12-13T04:28:07.325Z",
   "generatedBy": "verify-embeds.js",
   "sources": [
     {
-      "id": "cinezo",
-      "name": "Cinezo Live",
-      "enabled": true,
-      "verified": true,
-      "movie": "https://player.cinezo.live/embed/movie/{id}",
-      "tv": "https://player.cinezo.live/embed/tv/{id}/{s}/{e}",
-      "latencyMs": 4126,
-      "playsOn": [
-        "movie",
-        "tv"
-      ],
-      "lastCheck": 1797134985090
+      "id": "vidlink",
+      "name": "VidLink Pro",
+      "enabled": false,
+      "verified": false,
+      "movie": "https://vidlink.pro/movie/{id}",
+      "tv": "https://vidlink.pro/tv/{id}/{s}/{e}?autoplay=true",
+      "latencyMs": 4021,
+      "playsOn": [],
+      "lastCheck": 1797136087325
     },
     {
       "id": "vidfast",
@@ -23,12 +20,26 @@
       "verified": true,
       "movie": "https://vidfast.vc/movie/{id}",
       "tv": "https://vidfast.vc/tv/{id}/{s}/{e}?autoPlay=true",
-      "latencyMs": 4292,
+      "latencyMs": 4317,
       "playsOn": [
         "movie",
         "tv"
       ],
-      "lastCheck": 1797134985090
+      "lastCheck": 1797136087325
+    },
+    {
+      "id": "cinezo",
+      "name": "Cinezo Live",
+      "enabled": true,
+      "verified": true,
+      "movie": "https://player.cinezo.live/embed/movie/{id}",
+      "tv": "https://player.cinezo.live/embed/tv/{id}/{s}/{e}",
+      "latencyMs": 4367,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "lastCheck": 1797136087325
     },
     {
       "id": "vidfastpro",
@@ -37,74 +48,68 @@
       "verified": true,
       "movie": "https://vidfast.pro/movie/{id}",
       "tv": "https://vidfast.pro/tv/{id}/{s}/{e}",
-      "latencyMs": 4486,
+      "latencyMs": 4588,
       "playsOn": [
         "movie",
         "tv"
       ],
-      "lastCheck": 1797134985090
-    },
-    {
-      "id": "vidlink",
-      "name": "VidLink Pro",
-      "enabled": true,
-      "verified": false,
-      "movie": "https://vidlink.pro/movie/{id}",
-      "tv": "https://vidlink.pro/tv/{id}/{s}/{e}?autoplay=true",
-      "latencyMs": 4738,
-      "playsOn": [],
-      "lastCheck": 1797134985090
+      "lastCheck": 1797136087325
     },
     {
       "id": "vidsrcvip",
       "name": "VidSrc TO VIP",
-      "enabled": true,
+      "enabled": false,
       "verified": false,
       "movie": "https://vidsrc.to/embed/movie/{id}",
       "tv": "https://vidsrc.to/embed/tv/{id}/{s}/{e}",
-      "latencyMs": 5177,
+      "latencyMs": 4644,
       "playsOn": [],
-      "lastCheck": 1797134985090
+      "lastCheck": 1797136087325
     },
     {
       "id": "helium",
       "name": "Helium Multi-Lang",
-      "enabled": true,
-      "verified": true,
+      "enabled": false,
+      "verified": false,
       "movie": "https://helium.mov/embed/movie/{id}",
-      "tv": "https://helium.mov/embed/tv/{id}/{s}/{e}"
+      "tv": "https://helium.mov/embed/tv/{id}/{s}/{e}",
+      "playsOn": []
     },
     {
       "id": "vidsrc",
       "name": "VidSrc",
-      "enabled": true,
-      "verified": true,
+      "enabled": false,
+      "verified": false,
       "movie": "https://vidsrc.xyz/embed/movie/{id}",
-      "tv": "https://vidsrc.xyz/embed/tv/{id}/{s}/{e}"
+      "tv": "https://vidsrc.xyz/embed/tv/{id}/{s}/{e}",
+      "playsOn": []
     },
     {
       "id": "embed2",
       "name": "2Embed",
-      "enabled": true,
-      "verified": true,
+      "enabled": false,
+      "verified": false,
       "movie": "https://www.2embed.cc/embed/{id}",
-      "tv": "https://www.2embed.cc/embedtv/{id}&s={s}&e={e}"
+      "tv": "https://www.2embed.cc/embedtv/{id}&s={s}&e={e}",
+      "playsOn": []
     },
     {
       "id": "vidbinge",
       "name": "VidBinge",
-      "enabled": true,
-      "verified": true,
+      "enabled": false,
+      "verified": false,
       "movie": "https://vidbinge.dev/embed/movie/{id}",
-      "tv": "https://vidbinge.dev/embed/tv/{id}/{s}/{e}"
+      "tv": "https://vidbinge.dev/embed/tv/{id}/{s}/{e}",
+      "playsOn": []
     },
     {
       "id": "videasy",
       "name": "Videasy",
-      "enabled": true,
-      "verified": true,
+      "enabled": false,
+      "verified": false,
       "movie": "https://player.videasy.net/movie/{id}",
-      "tv": "https://player.videasy.net/tv/{id}/{s}/{e}"
+      "tv": "https://player.videasy.net/tv/{id}/{s}/{e}",
+      "playsOn": []
     }
   ]
 }
