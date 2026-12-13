@@ -1,0 +1,39 @@
+# jtgflix-clone — daily embed-server pipeline
+
+This repository hosts the **daily collect → verify → update** pipeline for the JtgFlix-style
+streaming site (the full Next.js app lives in the local `JtgFlix-Clone/` project; this public
+repo carries the data contract + automation so GitHub Actions can keep the playback sources fresh).
+
+## What it does
+- `tools/collect-embeds.js` — collect TMDB embed playback sources (seed catalog + best-effort
+  discovery from public provider lists) → `data/candidates.json`.
+- `tools/verify-embeds.js` — HTTP prefilter + **real headless Chromium** test on a movie sample
+  (TMDB 550) and a TV sample (TMDB 1399 S1E1); writes `data/servers.json` + `data/verified.json`
+  + `data/verify_status.json`. Known-good whitelist forced-kept; if fewer than `MIN_VERIFIED`
+  pass, the previous `servers.json` is kept (never overwritten with junk).
+- `tools/validate-servers.js` — schema gate (ids unique, movie/tv templates with `{id}/{s}/{e}`).
+- `.github/workflows/verify-embeds.yml` — runs twice daily (UTC 08:00 / 20:00) + manual dispatch,
+  installs Chromium, runs collect → verify → validate, then commits `data/` back.
+
+## Data contract (`data/servers.json`)
+```json
+{ "sources": [
+  { "id": "vidlink", "name": "VidLink Pro", "enabled": true, "verified": true,
+    "movie": "https://vidlink.pro/movie/{id}",
+    "tv": "https://vidlink.pro/tv/{id}/{s}/{e}?autoplay=true" }
+] }
+```
+The site's `lib/servers.ts` renders these templates into player URLs; a bot commit + redeploy
+makes new/changed sources live automatically.
+
+## Manual run
+```bash
+npm install
+npx playwright install chromium
+npm run collect && npm run verify && npm run validate:servers
+```
+
+Local test result (2026-12-13): Cinezo Live and VidFast verified playing (movie+tv); whitelist
+kept VidLink/VidSrc; `validate-servers` OK; production build (of the app project) green.
+
+> Embed sources are third-party public services; availability/ads/geo vary — that's why this runs daily.
