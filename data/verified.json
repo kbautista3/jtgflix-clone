@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-13T04:09:45.090Z",
+  "candidates": 21,
+  "prefilterPassed": 11,
+  "tested": 11,
+  "verified": 3,
+  "selected": 5,
+  "keptUntested": 5,
+  "minRequired": 2,
+  "samples": {
+    "movie": "550",
+    "tv": "1399",
+    "season": "1",
+    "episode": "1"
+  },
+  "coverage": {
+    "movie": 3,
+    "tv": 3
+  },
+  "whitelist": [
+    "cinezo",
+    "vidlink",
+    "vidsrcvip",
+    "vidfast"
+  ],
+  "count": 10,
+  "results": [
+    {
+      "id": "cinezo",
+      "name": "Cinezo Live",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 4126
+    },
+    {
+      "id": "vidfast",
+      "name": "VidFast",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 4292
+    },
+    {
+      "id": "vidfastpro",
+      "name": "vidfast.pro",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 4486
+    },
+    {
+      "id": "vidlink",
+      "name": "VidLink Pro",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 4738
+    },
+    {
+      "id": "vidsrcvip",
+      "name": "VidSrc TO VIP",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 5177
+    }
+  ]
+}
