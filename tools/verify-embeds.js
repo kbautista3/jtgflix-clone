@@ -147,68 +147,4 @@ async function testOne(ctx, url) {
       }
       const playsOn = [movieOk ? 'movie' : null, tvOk ? 'tv' : null].filter(Boolean);
       results.set(it.id, { ok: playsOn.length > 0, playsOn, latencyMs });
-      console.log((playsOn.length ? 'OK   ' : 'no   ') + String(it.name).slice(0, 18).padEnd(18) + ' [' + playsOn.join(',') + '] ' + (isFinite(latencyMs) ? latencyMs + 'ms' : ''));
-    }
-  }));
-  await browser.close();
-
-  const now = Date.now();
-  const verified = [];
-  for (const it of survivors) {
-    const r = results.get(it.id) || { ok: false, playsOn: [], latencyMs: 9e9 };
-    const forced = WHITELIST.includes(it.id);
-    if (!r.ok && !forced) continue;
-    verified.push({
-      id: it.id,
-      name: it.name,
-      enabled: !!r.ok, // åªæœ‰æœ¬è½®çœŸå®žå‡ºç”»é¢çš„æ‰é»˜è®¤å¯ç”¨ï¼ˆç•Œé¢å¹²å‡€ï¼‰
-      verified: !!r.ok,
-      movie: it.movie,
-      tv: it.tv,
-      latencyMs: isFinite(r.latencyMs) ? r.latencyMs : null,
-      playsOn: r.playsOn,
-      lastCheck: now,
-    });
-  }
-  verified.sort((a, b) => (a.latencyMs ?? 9e9) - (b.latencyMs ?? 9e9));
-  const selected = verified.slice(0, MAX_SERVERS);
-
-  // æœ¬è½®æ²¡è¢«æµ‹åˆ°çš„æ—¢æœ‰æºï¼šä¿ç•™ï¼ˆä¸å› â€œæ²¡æµ‹â€è€Œè¢«åˆ ï¼›åªè£å‰ªâ€œæµ‹äº†ä½†å¤±è´¥â€çš„ï¼‰
-  const testedIds = new Set(survivors.map((s) => s.id));
-  const keptUntested = (prev.sources || [])
-    .filter((s) => s && s.id && s.movie && s.tv && !testedIds.has(s.id))
-    .map((s) => ({ ...s, enabled: false, verified: false, playsOn: [] })); // æœ¬è½®æ²¡æµ‹åˆ° -> ä¸å¯ç”¨ä¸”ä¸å®£ç§°å¯ç”¨
-  const finalSources = [
-    ...selected,
-    ...keptUntested.filter((s) => !selected.find((x) => x.id === s.id)),
-  ];
-
-  const coverage = {
-    movie: selected.filter((s) => (s.playsOn || []).includes('movie')).length,
-    tv: selected.filter((s) => (s.playsOn || []).includes('tv')).length,
-  };
-  const statusBase = {
-    at: new Date().toISOString(),
-    candidates: all.length,
-    prefilterPassed: survivors.length,
-    tested: survivors.length,
-    verified: selected.filter((s) => s.verified).length,
-    selected: selected.length,
-    keptUntested: finalSources.length - selected.length,
-    minRequired: MIN_VERIFIED,
-    samples: { movies: MOVIE_IDS, tvs: TV_IDS, season: SEASON, episode: EPISODE },
-    coverage,
-    whitelist: WHITELIST,
-  };
-
-  if (selected.filter((s) => s.verified).length < MIN_VERIFIED) {
-    fs.writeFileSync(STATUS, JSON.stringify({ ok: false, reason: `verified ${selected.filter((s) => s.verified).length} < ${MIN_VERIFIED}; kept previous`, ...statusBase }, null, 2));
-    console.warn(`[KEEP] éªŒè¯é€šè¿‡ä¸è¶³ ${MIN_VERIFIED}ï¼Œä¿ç•™ä¸Šä¸€ç‰ˆ servers.json`);
-    process.exit(0);
-  }
-
-  fs.writeFileSync(SERVERS, JSON.stringify({ updatedAt: new Date().toISOString(), generatedBy: 'verify-embeds.js', sources: finalSources }, null, 2));
-  fs.writeFileSync(VERIFIED, JSON.stringify({ ...statusBase, count: finalSources.length, results: selected.map((s) => ({ id: s.id, name: s.name, verified: s.verified, playsOn: s.playsOn, latencyMs: s.latencyMs })) }, null, 2));
-  fs.writeFileSync(STATUS, JSON.stringify({ ok: true, ...statusBase }, null, 2));
-  console.log(JSON.stringify({ ok: true, selected: selected.length, total: finalSources.length, coverage }));
-})();
+      console.log((­Á±…åÍ=¸¹±•¹Ñ €ü€=,€€€œ€è€¹¼€€€œ¤€¬MÑÉ¥¹œ¡¥Ð¹¹…µ”¤¹Í±¥” À°€Äà¤¹Á…‘¹ Äà¤€¬€œlœ€¬Á±…åÍ=¸¹©½¥¸ œ°œ¤€¬€t€œ€¬€¡¥Í¥¹¥Ñ”¡±…Ñ•¹å5Ì¤€ü±…Ñ•¹å5Ì€¬€µÌœ€è€œœ¤¤ì(€€€ô(€ô¤¤ì(€…Ý…¥Ð‰É½ÝÍ•È¹±½Í” ¤ì((€½¹ÍÐ¹½Ü€ô…Ñ”¹¹½Ü ¤ì(€½¹ÍÐÙ•É¥™¥•€ômtì(€™½È€¡½¹ÍÐ¥Ð½˜ÍÕÉÙ¥Ù½ÉÌ¤ì(€€€½¹ÍÐÈ€ôÉ•ÍÕ±ÑÌ¹•Ð¡¥Ð¹¥¤ñðì½¬è™…±Í”°Á±…åÍ=¸èmt°±…Ñ•¹å5Ìè€å”äôì(€€€½¹ÍÐ™½É•€ô]!%Q1%MP¹¥¹±Õ‘•Ì¡¥Ð¹¥¤ì(€€€¥˜€ …È¹½¬€˜˜€…™½É•¤½¹Ñ¥¹Õ”ì(€€€Ù•É¥™¥•¹ÁÕÍ ¡ì(€€€€€¥è¥Ð¹¥°(€€€€€¹…µ”è¥Ð¹¹…µ”°(€€€€€•¹…‰±•è€„…È¹½¬°€¼¼ƒ–>«šr'šr³¢ö»žr–º{–ëžRï¦v‹žjš&7¦îc¢º“–B¿žR£¾ò#žV3¦v‹–æË–¾ò$(€€€€€Ù•É¥™¥•è€„…È¹½¬°(€€€€€µ½Ù¥”è¥Ð¹µ½Ù¥”°(€€€€€ÑØè¥Ð¹ÑØ°(€€€€€±…Ñ•¹å5Ìè¥Í¥¹¥Ñ”¡È¹±…Ñ•¹å5Ì¤€üÈ¹±…Ñ•¹å5Ì€è¹Õ±°°(€€€€€Á±…åÍ=¸èÈ¹Á±…åÍ=¸°(€€€€€±…ÍÑ¡•¬è¹½Ü°(€€€ô¤ì(€ô(€Ù•É¥™¥•¹Í½ÉÐ ¡„°ˆ¤€ôø€¡„¹±…Ñ•¹å5Ì€üü€å”ä¤€´€¡ˆ¹±…Ñ•¹å5Ì€üü€å”ä¤¤ì(€½¹ÍÐÍ•±•Ñ•€ôÙ•É¥™¥•¹Í±¥” À°5a}MIYIL¤ì((€€¼¼ƒšr³¢ö»šÊ‡¢Š¯šÖ/–"Ãžjš^‹šr'šêC¾òk’þwžVg¾ò#’â7–nƒŠsšÊ‡šÖ/Šw¢3¢Š¯–"ƒ¾òo–>«¢Ž–&«ŠsšÖ/’ê’ö–’Ç¢Ò—Šwžj¾ò$(€½¹ÍÐÑ•ÍÑ•‘%‘Ì€ô¹•ÜM•Ð¡ÍÕÉÙ¥Ù½ÉÌ¹µ…À ¡Ì¤€ôøÌ¹¥¤¤ì(€½¹ÍÐ­•ÁÑU¹Ñ•ÍÑ•€ô€¡ÁÉ•Ø¹Í½ÕÉ•Ìñðmt¤(€€€€¹™¥±Ñ•È ¡Ì¤€ôøÌ€˜˜Ì¹¥€˜˜Ì¹µ½Ù¥”€˜˜Ì¹ÑØ€˜˜€…Ñ•ÍÑ•‘%‘Ì¹¡…Ì¡Ì¹¥¤¤(€€€€¹µ…À ¡Ì¤€ôø€¡ì€¸¸¹Ì°•¹…‰±•è™…±Í”°Ù•É¥™¥•è™…±Í”°Á±…åÍ=¸èmtô¤¤ì€¼¼ƒšr³¢ö»šÊ‡šÖ/–"À€´øƒ’â7–B¿žR£’âS’â7–ºžžÃ–>¿žR (€½¹ÍÐ™¥¹…±M½ÕÉ•Ì€ôl(€€€€¸¸¹Í•±•Ñ•°(€€€€¸¸¹­•ÁÑU¹Ñ•ÍÑ•¹™¥±Ñ•È ¡Ì¤€ôø€…Í•±•Ñ•¹™¥¹ ¡à¤€ôøà¹¥€ôôôÌ¹¥¤¤°(€tì((€½¹ÍÐ½Ù•É…”€ôì(€€€µ½Ù¥”èÍ•±•Ñ•¹™¥±Ñ•È ¡Ì¤€ôø€¡Ì¹Á±…åÍ=¸ñðmt¤¹¥¹±Õ‘•Ì µ½Ù¥”œ¤¤¹±•¹Ñ °(€€€ÑØèÍ•±•Ñ•¹™¥±Ñ•È ¡Ì¤€ôø€¡Ì¹Á±…åÍ=¸ñðmt¤¹¥¹±Õ‘•Ì ÑØœ¤¤¹±•¹Ñ °(€ôì(€½¹ÍÐÍÑ…ÑÕÍ	…Í”€ôì(€€€…Ðè¹•Ü…Ñ” ¤¹Ñ½%M=MÑÉ¥¹œ ¤°(€€€…¹‘¥‘…Ñ•Ìè…±°¹±•¹Ñ °(€€€ÁÉ•™¥±Ñ•ÉA…ÍÍ•èÍÕÉÙ¥Ù½ÉÌ¹±•¹Ñ °(€€€Ñ•ÍÑ•èÍÕÉÙ¥Ù½ÉÌ¹±•¹Ñ °(€€€Ù•É¥™¥•èÍ•±•Ñ•¹™¥±Ñ•È ¡Ì¤€ôøÌ¹Ù•É¥™¥•¤¹±•¹Ñ °(€€€Í•±•Ñ•èÍ•±•Ñ•¹±•¹Ñ °(€€€­•ÁÑU¹Ñ•ÍÑ•è™¥¹…±M½ÕÉ•Ì¹±•¹Ñ €´Í•±•Ñ•¹±•¹Ñ °(€€€ÁÉ•Ù¹…‰±•èÁÉ•Ù¹…‰±•‘½Õ¹Ð°(€€€™±½½È°(€€€µ¥¹I•ÅÕ¥É•è5%9}YI%%°(€€€Í…µÁ±•Ìèìµ½Ù¥•Ìè5=Y%}%L°ÑÙÌèQY}%L°Í•…Í½¸èMM=8°•Á¥Í½‘”èA%M=ô°(€€€½Ù•É…”°(€€€Ý¡¥Ñ•±¥ÍÐè]!%Q1%MP°(€ôì((€½¹ÍÐÁÉ•Ù¹…‰±•‘½Õ¹Ð€ô€¡ÁÉ•Ø¹Í½ÕÉ•Ìñðmt¤¹™¥±Ñ•È ¡Ì¤€ôøÌ¹•¹…‰±•€„ôô™…±Í”¤¹±•¹Ñ ì(€½¹ÍÐÙ•É¥™¥•‘½Õ¹Ð€ôÍ•±•Ñ•¹™¥±Ñ•È ¡Ì¤€ôøÌ¹Ù•É¥™¥•¤¹±•¹Ñ ì(€€¼¼ƒ’â7–¢ºãš*+’â+’âž&#–ÞË–B¿žR£žjšVÃ¦?Šs¦f7žêŸŠw¾ò#’êGž®¼%@ƒ–âã¢Š¯šêC–Â¾ò3¦ª3–ú_–ÂG’â7’î¢†£šêC–v?’ê¾ò$(€½¹ÍÐ™±½½È€ô5…Ñ ¹µ…à¡5%9}YI%%°5…Ñ ¹µ¥¸¡ÁÉ•Ù¹…‰±•‘½Õ¹Ð°5a}MIYIL¤¤ì((€¥˜€¡Ù•É¥™¥•‘½Õ¹Ð€ð™±½½È¤ì(€€€™Ì¹ÝÉ¥Ñ•¥±•Må¹Œ¡MQQUL°)M=8¹ÍÑÉ¥¹¥™ä¡ì½¬è™…±Í”°É•…Í½¸èÙ•É¥™¥•€‘íÙ•É¥™¥•‘½Õ¹Ñô€ð™±½½È€‘í™±½½Éô€¡ÁÉ•Ù¹…‰±•€‘íÁÉ•Ù¹…‰±•‘½Õ¹Ñô¤ì­•ÁÐÁÉ•Ù¥½ÕÍ€°€¸¸¹ÍÑ…ÑÕÍ	…Í”ô°¹Õ±°°€È¤¤ì(€€€½¹Í½±”¹Ý…É¸¡m-Atƒ¦ª3¢¾¦k¢þ€‘íÙ•É¥™¥•‘½Õ¹Ñô€ðƒ’â/¦f@€‘í™±½½É÷¾ò#’â+’âž&#–B¿žR €‘íÁÉ•Ù¹…‰±•‘½Õ¹Ñ÷¾ò'¾ò3’þwžVg’â+’âž& Í•ÉÙ•ÉÌ¹©Í½¹€¤ì(€€€ÁÉ½•ÍÌ¹•á¥Ð À¤ì(€ô((€™Ì¹ÝÉ¥Ñ•¥±•Må¹Œ¡MIYIL°)M=8¹ÍÑÉ¥¹¥™ä¡ìÕÁ‘…Ñ•‘Ðè¹•Ü…Ñ” ¤¹Ñ½%M=MÑÉ¥¹œ ¤°•¹•É…Ñ•‘	äè€Ù•É¥™äµ•µ‰•‘Ì¹©Ìœ°Í½ÕÉ•Ìè™¥¹…±M½ÕÉ•Ìô°¹Õ±°°€È¤¤ì(€™Ì¹ÝÉ¥Ñ•¥±•Må¹Œ¡YI%%°)M=8¹ÍÑÉ¥¹¥™ä¡ì€¸¸¹ÍÑ…ÑÕÍ	…Í”°½Õ¹Ðè™¥¹…±M½ÕÉ•Ì¹±•¹Ñ °É•ÍÕ±ÑÌèÍ•±•Ñ•¹µ…À ¡Ì¤€ôø€¡ì¥èÌ¹¥°¹…µ”èÌ¹¹…µ”°Ù•É¥™¥•èÌ¹Ù•É¥™¥•°Á±…åÍ=¸èÌ¹Á±…åÍ=¸°±…Ñ•¹å5ÌèÌ¹±…Ñ•¹å5Ìô¤¤ô°¹Õ±°°€È¤¤ì(€™Ì¹ÝÉ¥Ñ•¥±•Må¹Œ¡MQQUL°)M=8¹ÍÑÉ¥¹¥™ä¡ì½¬èÑÉÕ”°€¸¸¹ÍÑ…ÑÕÍ	…Í”ô°¹Õ±°°€È¤¤ì(€½¹Í½±”¹±½œ¡)M=8¹ÍÑÉ¥¹¥™ä¡ì½¬èÑÉÕ”°Í•±•Ñ•èÍ•±•Ñ•¹±•¹Ñ °Ñ½Ñ…°è™¥¹…±M½ÕÉ•Ì¹±•¹Ñ °½Ù•É…”ô¤¤ì)ô¤ ¤ì(

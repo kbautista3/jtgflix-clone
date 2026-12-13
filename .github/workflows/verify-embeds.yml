@@ -39,7 +39,7 @@ jobs:
         env:
           MAX_CANDIDATES: '60'
           MAX_CONCURRENCY: '4'
-          MIN_VERIFIED: '2'
+          MIN_VERIFIED: '5'
           MAX_SERVERS: '20'
           BROWSER_WAIT_MS: '4500'
           CLICK_WAIT_MS: '2500'
