@@ -187,6 +187,11 @@ async function testOne(ctx, url) {
     movie: selected.filter((s) => (s.playsOn || []).includes('movie')).length,
     tv: selected.filter((s) => (s.playsOn || []).includes('tv')).length,
   };
+  const prevEnabledCount = (prev.sources || []).filter((s) => s.enabled !== false).length;
+  const verifiedCount = selected.filter((s) => s.verified).length;
+  // 不允许把上一版已启用的数量“降级”（云端 IP 常被源封，验得少不代表源坏了）
+  const floor = Math.max(MIN_VERIFIED, Math.min(prevEnabledCount, MAX_SERVERS));
+
   const statusBase = {
     at: new Date().toISOString(),
     candidates: all.length,
@@ -202,11 +207,6 @@ async function testOne(ctx, url) {
     coverage,
     whitelist: WHITELIST,
   };
-
-  const prevEnabledCount = (prev.sources || []).filter((s) => s.enabled !== false).length;
-  const verifiedCount = selected.filter((s) => s.verified).length;
-  // 不允许把上一版已启用的数量“降级”（云端 IP 常被源封，验得少不代表源坏了）
-  const floor = Math.max(MIN_VERIFIED, Math.min(prevEnabledCount, MAX_SERVERS));
 
   // 云端只采集 + 报告，绝不改写 servers.json（避免数据中心 IP 把可用源误杀）
   if (process.env.CLOUD_MODE === '1') {
