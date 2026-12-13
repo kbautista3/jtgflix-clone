@@ -1,20 +1,17 @@
 {
-  "updatedAt": "2026-12-13T05:00:51.155Z",
+  "updatedAt": "2026-12-13T05:22:43.304Z",
   "generatedBy": "verify-embeds.js",
   "sources": [
     {
-      "id": "vidnest",
-      "name": "VidNest",
-      "enabled": true,
-      "verified": true,
-      "movie": "https://vidnest.fun/movie/{id}",
-      "tv": "https://vidnest.fun/tv/{id}/{s}/{e}",
-      "latencyMs": 3316,
-      "playsOn": [
-        "movie",
-        "tv"
-      ],
-      "lastCheck": 1797138051154
+      "id": "vidfast",
+      "name": "VidFast",
+      "enabled": false,
+      "verified": false,
+      "movie": "https://vidfast.vc/movie/{id}",
+      "tv": "https://vidfast.vc/tv/{id}/{s}/{e}?autoPlay=true",
+      "latencyMs": 4541,
+      "playsOn": [],
+      "lastCheck": 1797139363304
     },
     {
       "id": "vidnestpro",
@@ -23,12 +20,12 @@
       "verified": true,
       "movie": "https://vidnest.pro/movie/{id}",
       "tv": "https://vidnest.pro/tv/{id}/{s}/{e}",
-      "latencyMs": 3475,
+      "latencyMs": 4847,
       "playsOn": [
         "movie",
         "tv"
       ],
-      "lastCheck": 1797138051154
+      "lastCheck": 1797139363304
     },
     {
       "id": "vidsrcvip",
@@ -37,20 +34,9 @@
       "verified": false,
       "movie": "https://vidsrc.to/embed/movie/{id}",
       "tv": "https://vidsrc.to/embed/tv/{id}/{s}/{e}",
-      "latencyMs": 3565,
+      "latencyMs": 4859,
       "playsOn": [],
-      "lastCheck": 1797138051154
-    },
-    {
-      "id": "vidlink",
-      "name": "VidLink Pro",
-      "enabled": false,
-      "verified": false,
-      "movie": "https://vidlink.pro/movie/{id}",
-      "tv": "https://vidlink.pro/tv/{id}/{s}/{e}?autoplay=true",
-      "latencyMs": 3574,
-      "playsOn": [],
-      "lastCheck": 1797138051154
+      "lastCheck": 1797139363304
     },
     {
       "id": "cinezo",
@@ -59,67 +45,66 @@
       "verified": true,
       "movie": "https://player.cinezo.live/embed/movie/{id}",
       "tv": "https://player.cinezo.live/embed/tv/{id}/{s}/{e}",
-      "latencyMs": 3753,
+      "latencyMs": 4880,
       "playsOn": [
         "movie",
         "tv"
       ],
+      "lastCheck": 1797139363304
+    },
+    {
+      "id": "vidlink",
+      "name": "VidLink Pro",
+      "enabled": false,
+      "verified": false,
+      "movie": "https://vidlink.pro/movie/{id}",
+      "tv": "https://vidlink.pro/tv/{id}/{s}/{e}?autoplay=true",
+      "latencyMs": 4980,
+      "playsOn": [],
+      "lastCheck": 1797139363304
+    },
+    {
+      "id": "vidnest",
+      "name": "VidNest",
+      "enabled": false,
+      "verified": false,
+      "movie": "https://vidnest.fun/movie/{id}",
+      "tv": "https://vidnest.fun/tv/{id}/{s}/{e}",
+      "latencyMs": 3316,
+      "playsOn": [],
       "lastCheck": 1797138051154
     },
     {
       "id": "vidfastin",
       "name": "vidfast.in",
-      "enabled": true,
-      "verified": true,
+      "enabled": false,
+      "verified": false,
       "movie": "https://vidfast.in/movie/{id}",
       "tv": "https://vidfast.in/tv/{id}/{s}/{e}",
       "latencyMs": 3888,
-      "playsOn": [
-        "movie",
-        "tv"
-      ],
-      "lastCheck": 1797138051154
-    },
-    {
-      "id": "vidfast",
-      "name": "VidFast",
-      "enabled": true,
-      "verified": true,
-      "movie": "https://vidfast.vc/movie/{id}",
-      "tv": "https://vidfast.vc/tv/{id}/{s}/{e}?autoPlay=true",
-      "latencyMs": 4542,
-      "playsOn": [
-        "movie",
-        "tv"
-      ],
+      "playsOn": [],
       "lastCheck": 1797138051154
     },
     {
       "id": "vidfastnet",
       "name": "vidfast.net",
-      "enabled": true,
-      "verified": true,
+      "enabled": false,
+      "verified": false,
       "movie": "https://vidfast.net/movie/{id}",
       "tv": "https://vidfast.net/tv/{id}/{s}/{e}",
       "latencyMs": 4682,
-      "playsOn": [
-        "movie",
-        "tv"
-      ],
+      "playsOn": [],
       "lastCheck": 1797138051154
     },
     {
       "id": "vidfastpro",
       "name": "vidfast.pro",
-      "enabled": true,
-      "verified": true,
+      "enabled": false,
+      "verified": false,
       "movie": "https://vidfast.pro/movie/{id}",
       "tv": "https://vidfast.pro/tv/{id}/{s}/{e}",
       "latencyMs": 4937,
-      "playsOn": [
-        "movie",
-        "tv"
-      ],
+      "playsOn": [],
       "lastCheck": 1797138051154
     },
     {
@@ -138,15 +123,6 @@
       "verified": false,
       "movie": "https://vidsrc.xyz/embed/movie/{id}",
       "tv": "https://vidsrc.xyz/embed/tv/{id}/{s}/{e}",
-      "playsOn": []
-    },
-    {
-      "id": "embed2",
-      "name": "2Embed",
-      "enabled": false,
-      "verified": false,
-      "movie": "https://www.2embed.cc/embed/{id}",
-      "tv": "https://www.2embed.cc/embedtv/{id}&s={s}&e={e}",
       "playsOn": []
     },
     {
