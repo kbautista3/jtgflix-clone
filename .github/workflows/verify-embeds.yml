@@ -1,0 +1,71 @@
+name: Collect & Verify embed servers
+
+# 每天在 GitHub 云端：采集 TMDB embed 播放源 -> 真浏览器实测 -> 写回 data/servers.json 并提交。
+# 站点在下次构建/部署时自动使用新列表；本地也可 npm run verify 手动刷新。
+on:
+  schedule:
+    - cron: '0 20 * * *'   # 每天 UTC 20:00 = 北京时间 04:00
+    - cron: '0 8 * * *'    # 每天 UTC 08:00 = 北京时间 16:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install deps
+        run: npm install --no-audit --no-fund
+
+      - name: Install Chromium (playwright)
+        run: npx playwright install --with-deps chromium
+
+      - name: Collect candidates
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISCOVERY_LIMIT: '30'
+        run: node tools/collect-embeds.js
+
+      - name: Verify (real browser)
+        id: verify
+        continue-on-error: true
+        env:
+          MAX_CANDIDATES: '60'
+          MAX_CONCURRENCY: '4'
+          MIN_VERIFIED: '2'
+          MAX_SERVERS: '20'
+          BROWSER_WAIT_MS: '4500'
+          CLICK_WAIT_MS: '2500'
+        run: node tools/verify-embeds.js
+
+      - name: Validate servers.json
+        run: node tools/validate-servers.js
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "chore: collect & verify embed servers [skip ci]"
+          for i in 1 2 3; do
+            if git push; then echo "pushed"; exit 0; fi
+            echo "push rejected, rebase and retry ($i)"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+            sleep 3
+          done
+          echo "push failed after retries"; exit 1
+
+      - name: Announce verify outcome
+        if: always()
+        run: echo "verify step outcome = ${{ steps.verify.outcome }}（failure/低命中表示保留上一版 servers.json）"
