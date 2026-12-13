@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "at": "2026-12-13T04:28:07.325Z",
-  "candidates": 21,
-  "prefilterPassed": 11,
-  "tested": 11,
-  "verified": 3,
-  "selected": 5,
+  "at": "2026-12-13T05:00:51.155Z",
+  "candidates": 64,
+  "prefilterPassed": 18,
+  "tested": 18,
+  "verified": 7,
+  "selected": 9,
   "keptUntested": 5,
   "minRequired": 1,
   "samples": {
@@ -22,8 +22,8 @@
     "episode": "1"
   },
   "coverage": {
-    "movie": 3,
-    "tv": 3
+    "movie": 7,
+    "tv": 7
   },
   "whitelist": [
     "cinezo",
