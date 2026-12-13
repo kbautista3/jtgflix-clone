@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-13T05:35:48.231Z",
+  "at": "2026-12-13T23:40:28.420Z",
   "candidates": 60,
-  "prefilterPassed": 11,
-  "tested": 11,
-  "verified": 2,
-  "selected": 5,
-  "keptUntested": 8,
+  "prefilterPassed": 21,
+  "tested": 21,
+  "verified": 3,
+  "selected": 6,
+  "keptUntested": 4,
   "prevEnabled": 7,
   "floor": 7,
   "minRequired": 5,
@@ -23,8 +23,8 @@
     "episode": "1"
   },
   "coverage": {
-    "movie": 2,
-    "tv": 2
+    "movie": 3,
+    "tv": 3
   },
   "whitelist": [
     "cinezo",
@@ -32,7 +32,7 @@
     "vidsrcvip",
     "vidfast"
   ],
-  "count": 5,
+  "count": 6,
   "mode": "cloud-collect-only",
   "results": [
     {
@@ -40,7 +40,24 @@
       "name": "VidFast",
       "verified": false,
       "playsOn": [],
-      "latencyMs": 4542
+      "latencyMs": 4544
+    },
+    {
+      "id": "vidnest",
+      "name": "VidNest",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 4677
+    },
+    {
+      "id": "vidsrcvip",
+      "name": "VidSrc TO VIP",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 4713
     },
     {
       "id": "vidnestpro",
@@ -50,14 +67,14 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 4795
+      "latencyMs": 4745
     },
     {
-      "id": "vidsrcvip",
-      "name": "VidSrc TO VIP",
+      "id": "vidlink",
+      "name": "VidLink Pro",
       "verified": false,
       "playsOn": [],
-      "latencyMs": 4849
+      "latencyMs": 4769
     },
     {
       "id": "cinezo",
@@ -67,14 +84,7 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 4939
-    },
-    {
-      "id": "vidlink",
-      "name": "VidLink Pro",
-      "verified": false,
-      "playsOn": [],
-      "latencyMs": 4989
+      "latencyMs": 4957
     }
   ]
 }
