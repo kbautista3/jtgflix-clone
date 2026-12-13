@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "mode": "cloud-collect-only",
+  "note": "cloud does not modify servers.json; local (residential) verification is authoritative",
+  "at": "2026-12-13T05:35:48.231Z",
+  "candidates": 60,
+  "prefilterPassed": 11,
+  "tested": 11,
+  "verified": 2,
+  "selected": 5,
+  "keptUntested": 8,
+  "prevEnabled": 7,
+  "floor": 7,
+  "minRequired": 5,
+  "samples": {
+    "movies": [
+      "550",
+      "27205",
+      "693134"
+    ],
+    "tvs": [
+      "1399",
+      "94997"
+    ],
+    "season": "1",
+    "episode": "1"
+  },
+  "coverage": {
+    "movie": 2,
+    "tv": 2
+  },
+  "whitelist": [
+    "cinezo",
+    "vidlink",
+    "vidsrcvip",
+    "vidfast"
+  ],
+  "testedResults": [
+    {
+      "id": "vidfast",
+      "name": "VidFast",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 4542
+    },
+    {
+      "id": "vidnestpro",
+      "name": "vidnest.pro",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 4795
+    },
+    {
+      "id": "vidsrcvip",
+      "name": "VidSrc TO VIP",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 4849
+    },
+    {
+      "id": "cinezo",
+      "name": "Cinezo Live",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 4939
+    },
+    {
+      "id": "vidlink",
+      "name": "VidLink Pro",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 4989
+    }
+  ]
+}

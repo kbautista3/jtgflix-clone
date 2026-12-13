@@ -1,13 +1,16 @@
 {
   "ok": true,
-  "at": "2026-12-13T05:22:43.304Z",
+  "mode": "cloud-collect-only",
+  "at": "2026-12-13T05:35:48.231Z",
   "candidates": 60,
   "prefilterPassed": 11,
   "tested": 11,
   "verified": 2,
   "selected": 5,
   "keptUntested": 8,
-  "minRequired": 2,
+  "prevEnabled": 7,
+  "floor": 7,
+  "minRequired": 5,
   "samples": {
     "movies": [
       "550",
