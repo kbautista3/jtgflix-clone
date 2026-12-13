@@ -45,6 +45,7 @@ jobs:
           CLICK_WAIT_MS: '2500'
           SAMPLE_MOVIE_IDS: '550,27205,693134'
           SAMPLE_TV_IDS: '1399,94997'
+          CLOUD_MODE: '1'
         run: node tools/verify-embeds.js
 
       - name: Validate servers.json
