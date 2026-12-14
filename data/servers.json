@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T04:01:57.000Z",
+  "updatedAt": "2026-12-14T06:21:27.000Z",
   "generatedBy": "verify-embeds.js",
   "sources": [
     {
@@ -197,6 +197,34 @@
         "tv"
       ],
       "lastCheck": 1797220917800
+    },
+    {
+      "id": "vidfastxyz",
+      "name": "vidfast.xyz",
+      "enabled": true,
+      "verified": true,
+      "movie": "https://vidfast.xyz/movie/{id}",
+      "tv": "https://vidfast.xyz/tv/{id}/{s}/{e}",
+      "latencyMs": 6800,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "lastCheck": 1797229287455
+    },
+    {
+      "id": "vidrift",
+      "name": "VidRift",
+      "enabled": true,
+      "verified": true,
+      "movie": "https://embed.vidrift.net/embed/movie/{id}",
+      "tv": "https://embed.vidrift.net/embed/tv/{id}/{s}/{e}",
+      "latencyMs": 9200,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "lastCheck": 1797229287455
     }
   ]
 }
