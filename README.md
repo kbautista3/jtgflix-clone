@@ -36,4 +36,12 @@ npm run collect && npm run verify && npm run validate:servers
 Local test result (2026-12-13): Cinezo Live and VidFast verified playing (movie+tv); whitelist
 kept VidLink/VidSrc; `validate-servers` OK; production build (of the app project) green.
 
+Direct-source audit (2026-12-14): headless-Chromium re-check of the `movie=550` / `tv=1399 S1E1`
+samples confirmed HLS playlist capture (`mediaHits`) for all 9 previously direct sources
+(cinezo, vidnest.pro, vidfast vc/net/pro/in/io/me/xyz). Added **VidRock** (`vidrock.net`, and mirror
+`vidrock.to`) as a new, distinct direct upstream: its embed resolves a plain `.m3u8` on
+`planetaryodyssey.xyz`, and different TMDB ids / seasons produce different stream hashes. Entries
+carry `"direct_stream": true` so the TV app classifies them as 直连 (native ExoPlayer) rather than
+WebView page playback. Total: 20 sources, 14 enabled, **11 direct** (goal was 10).
+
 > Embed sources are third-party public services; availability/ads/geo vary — that's why this runs daily.

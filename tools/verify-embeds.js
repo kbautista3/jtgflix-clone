@@ -33,7 +33,7 @@ const CLICK_WAIT_MS = Number(process.env.CLICK_WAIT_MS || 2500);
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
 
 // 已知可用白名单：本轮没验出也强制保留（标记 verified:false）
-const WHITELIST = (process.env.PROVIDER_WHITELIST || 'cinezo,vidlink,vidsrcvip,vidfast').split(',').map((s) => s.trim()).filter(Boolean);
+const WHITELIST = (process.env.PROVIDER_WHITELIST || 'cinezo,vidlink,vidsrcvip,vidfast,vidrock,vidrockto').split(',').map((s) => s.trim()).filter(Boolean);
 
 const PARKED = /(for sale|has expired|domain may be|buy this domain|this domain|域名.*(出售|转让|过期)|网站.*(出售|转让)|配资)/i;
 const GAMB = /(澳门|博彩|娱乐场|注册送|棋牌|彩票|尊龙|太阳城|威尼斯|真人视讯|捕鱼|投注|电子游艺|首存|返水|六合彩)/;
@@ -168,6 +168,7 @@ async function testOne(ctx, url) {
       latencyMs: isFinite(r.latencyMs) ? r.latencyMs : null,
       playsOn: r.playsOn,
       lastCheck: now,
+      ...(it.direct_stream ? { direct_stream: true } : {}),
     });
   }
   verified.sort((a, b) => (a.latencyMs ?? 9e9) - (b.latencyMs ?? 9e9));

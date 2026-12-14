@@ -1,7 +1,23 @@
 {
   "updatedAt": "2026-12-14T08:56:53.078Z",
-  "count": 70,
+  "count": 72,
   "candidates": [
+    {
+      "id": "vidrockto",
+      "name": "vidrock.to",
+      "movie": "https://vidrock.to/embed/movie/{id}",
+      "tv": "https://vidrock.to/embed/tv/{id}/{s}/{e}",
+      "source": "seed",
+      "direct_stream": true
+    },
+    {
+      "id": "vidrock",
+      "name": "VidRock",
+      "movie": "https://vidrock.net/embed/movie/{id}",
+      "tv": "https://vidrock.net/embed/tv/{id}/{s}/{e}",
+      "source": "seed",
+      "direct_stream": true
+    },
     {
       "id": "cinezo",
       "name": "Cinezo Live",

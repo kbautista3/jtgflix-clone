@@ -13,6 +13,8 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 
 // 已知 TMDB embed 源种子（movie/tv 模板，占位符 {id} {s} {e}）
 const SEED = [
+  { id: 'vidrock', name: 'VidRock', movie: 'https://vidrock.net/embed/movie/{id}', tv: 'https://vidrock.net/embed/tv/{id}/{s}/{e}', direct_stream: true },
+  { id: 'vidrockto', name: 'vidrock.to', movie: 'https://vidrock.to/embed/movie/{id}', tv: 'https://vidrock.to/embed/tv/{id}/{s}/{e}', direct_stream: true },
   { id: 'cinezo', name: 'Cinezo Live', movie: 'https://player.cinezo.live/embed/movie/{id}', tv: 'https://player.cinezo.live/embed/tv/{id}/{s}/{e}' },
   { id: 'helium', name: 'Helium Multi-Lang', movie: 'https://helium.mov/embed/movie/{id}', tv: 'https://helium.mov/embed/tv/{id}/{s}/{e}' },
   { id: 'vidlink', name: 'VidLink Pro', movie: 'https://vidlink.pro/movie/{id}', tv: 'https://vidlink.pro/tv/{id}/{s}/{e}?autoplay=true' },
@@ -90,7 +92,7 @@ const DISCOVERY_SOURCES = [
   'https://raw.githubusercontent.com/Piotrunius/NexVid/main/README.md',
   'https://raw.githubusercontent.com/movie-web/providers/main/README.md',
 ];
-const HOST_RE = /(?:vidsrc|vidlink|vidfast|vidbolt|vidcore|vidbinge|vidnest|vidup|videasy|cinezo|embed|2embed|multiembed|smashy|moviesapi|vixsrc|vidora|vidplay|vidsync|vidzen|vsembed|helium)/i;
+const HOST_RE = /(?:vidsrc|vidlink|vidfast|vidbolt|vidcore|vidbinge|vidnest|vidup|videasy|cinezo|embed|2embed|multiembed|smashy|moviesapi|vixsrc|vidora|vidplay|vidsync|vidzen|vsembed|helium|vidrock)/i;
 
 async function get(url) {
   const ctrl = new AbortController();
@@ -139,6 +141,7 @@ async function discover(add) {
     const key = it.id;
     if (!map.has(key)) map.set(key, {
       id: it.id, name: it.name, movie: it.movie, tv: it.tv, source: it.source || 'seed',
+      ...(it.direct_stream ? { direct_stream: true } : {}),
     });
   };
 
@@ -150,7 +153,7 @@ async function discover(add) {
   // 保留现有 servers.json 里的源，避免采集失败时丢已知项
   try {
     const cur = JSON.parse(fs.readFileSync(SERVERS, 'utf8')).sources || [];
-    cur.forEach((s) => add({ id: s.id, name: s.name, movie: s.movie, tv: s.tv, source: 'existing' }));
+    cur.forEach((s) => add({ id: s.id, name: s.name, movie: s.movie, tv: s.tv, source: 'existing', direct_stream: s.direct_stream }));
   } catch {}
 
   const candidates = [...map.values()];
