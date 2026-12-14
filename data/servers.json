@@ -1,37 +1,7 @@
 {
-  "updatedAt": "2026-12-14T15:55:25.000Z",
-  "generatedBy": "verify-embeds.js + manual direct-source audit 2026-12-14",
+  "updatedAt": "2026-12-14T06:21:27.000Z",
+  "generatedBy": "verify-embeds.js",
   "sources": [
-    {
-      "id": "vidrockto",
-      "name": "vidrock.to",
-      "enabled": true,
-      "verified": true,
-      "movie": "https://vidrock.to/embed/movie/{id}",
-      "tv": "https://vidrock.to/embed/tv/{id}/{s}/{e}",
-      "latencyMs": 2759,
-      "playsOn": [
-        "movie",
-        "tv"
-      ],
-      "lastCheck": 1797263725635,
-      "direct_stream": true
-    },
-    {
-      "id": "vidrock",
-      "name": "VidRock",
-      "enabled": true,
-      "verified": true,
-      "movie": "https://vidrock.net/embed/movie/{id}",
-      "tv": "https://vidrock.net/embed/tv/{id}/{s}/{e}",
-      "latencyMs": 2536,
-      "playsOn": [
-        "movie",
-        "tv"
-      ],
-      "lastCheck": 1797263725635,
-      "direct_stream": true
-    },
     {
       "id": "vidnest",
       "name": "VidNest",
@@ -58,8 +28,7 @@
         "movie",
         "tv"
       ],
-      "lastCheck": 1797220703287,
-      "direct_stream": true
+      "lastCheck": 1797220703287
     },
     {
       "id": "vidlink",
@@ -98,8 +67,7 @@
         "movie",
         "tv"
       ],
-      "lastCheck": 1797220703287,
-      "direct_stream": true
+      "lastCheck": 1797220703287
     },
     {
       "id": "vidfastnet",
@@ -113,8 +81,7 @@
         "movie",
         "tv"
       ],
-      "lastCheck": 1797220703287,
-      "direct_stream": true
+      "lastCheck": 1797220703287
     },
     {
       "id": "vidfastpro",
@@ -128,8 +95,7 @@
         "movie",
         "tv"
       ],
-      "lastCheck": 1797220703287,
-      "direct_stream": true
+      "lastCheck": 1797220703287
     },
     {
       "id": "vidfast",
@@ -143,8 +109,7 @@
         "movie",
         "tv"
       ],
-      "lastCheck": 1797220703287,
-      "direct_stream": true
+      "lastCheck": 1797220703287
     },
     {
       "id": "vidfastin",
@@ -158,8 +123,7 @@
         "movie",
         "tv"
       ],
-      "lastCheck": 1797220703287,
-      "direct_stream": true
+      "lastCheck": 1797220703287
     },
     {
       "id": "helium",
@@ -218,8 +182,7 @@
         "movie",
         "tv"
       ],
-      "lastCheck": 1797220917800,
-      "direct_stream": true
+      "lastCheck": 1797220917800
     },
     {
       "id": "vidfastme",
@@ -233,8 +196,7 @@
         "movie",
         "tv"
       ],
-      "lastCheck": 1797220917800,
-      "direct_stream": true
+      "lastCheck": 1797220917800
     },
     {
       "id": "vidfastxyz",
@@ -248,8 +210,7 @@
         "movie",
         "tv"
       ],
-      "lastCheck": 1797229287455,
-      "direct_stream": true
+      "lastCheck": 1797229287455
     },
     {
       "id": "vidrift",
