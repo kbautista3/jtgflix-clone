@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-13T23:40:28.420Z",
+  "at": "2026-12-14T08:58:32.264Z",
   "candidates": 60,
   "prefilterPassed": 21,
   "tested": 21,
   "verified": 3,
   "selected": 6,
-  "keptUntested": 4,
-  "prevEnabled": 7,
-  "floor": 7,
+  "keptUntested": 8,
+  "prevEnabled": 12,
+  "floor": 12,
   "minRequired": 5,
   "samples": {
     "movies": [
@@ -40,7 +40,7 @@
       "name": "VidFast",
       "verified": false,
       "playsOn": [],
-      "latencyMs": 4544
+      "latencyMs": 4552
     },
     {
       "id": "vidnest",
@@ -50,14 +50,14 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 4677
+      "latencyMs": 4673
     },
     {
       "id": "vidsrcvip",
       "name": "VidSrc TO VIP",
       "verified": false,
       "playsOn": [],
-      "latencyMs": 4713
+      "latencyMs": 4718
     },
     {
       "id": "vidnestpro",
@@ -67,14 +67,14 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 4745
+      "latencyMs": 4742
     },
     {
       "id": "vidlink",
       "name": "VidLink Pro",
       "verified": false,
       "playsOn": [],
-      "latencyMs": 4769
+      "latencyMs": 4830
     },
     {
       "id": "cinezo",
@@ -84,7 +84,7 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 4957
+      "latencyMs": 4942
     }
   ]
 }

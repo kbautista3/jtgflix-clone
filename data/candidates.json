@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-13T23:38:49.116Z",
-  "count": 66,
+  "updatedAt": "2026-12-14T08:56:53.078Z",
+  "count": 70,
   "candidates": [
     {
       "id": "cinezo",
@@ -462,6 +462,34 @@
       "name": "VidSrc",
       "movie": "https://vidsrc.xyz/embed/movie/{id}",
       "tv": "https://vidsrc.xyz/embed/tv/{id}/{s}/{e}",
+      "source": "existing"
+    },
+    {
+      "id": "vidfastio",
+      "name": "vidfast.io",
+      "movie": "https://vidfast.io/movie/{id}",
+      "tv": "https://vidfast.io/tv/{id}/{s}/{e}",
+      "source": "existing"
+    },
+    {
+      "id": "vidfastme",
+      "name": "vidfast.me",
+      "movie": "https://vidfast.me/movie/{id}",
+      "tv": "https://vidfast.me/tv/{id}/{s}/{e}",
+      "source": "existing"
+    },
+    {
+      "id": "vidfastxyz",
+      "name": "vidfast.xyz",
+      "movie": "https://vidfast.xyz/movie/{id}",
+      "tv": "https://vidfast.xyz/tv/{id}/{s}/{e}",
+      "source": "existing"
+    },
+    {
+      "id": "vidrift",
+      "name": "VidRift",
+      "movie": "https://embed.vidrift.net/embed/movie/{id}",
+      "tv": "https://embed.vidrift.net/embed/tv/{id}/{s}/{e}",
       "source": "existing"
     }
   ]
