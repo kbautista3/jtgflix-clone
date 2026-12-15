@@ -1,0 +1,99 @@
+{
+  "at": "2026-12-15T03:08:24.488Z",
+  "candidates": 1,
+  "prefilterPassed": 6,
+  "tested": 6,
+  "verified": 3,
+  "selected": 6,
+  "keptUntested": 14,
+  "prevEnabled": 14,
+  "floor": 14,
+  "minRequired": 0,
+  "samples": {
+    "movies": [
+      "550",
+      "27205"
+    ],
+    "tvs": [
+      "1399"
+    ],
+    "season": "1",
+    "episode": "1"
+  },
+  "coverage": {
+    "movie": 3,
+    "tv": 3
+  },
+  "whitelist": [
+    "cinezo",
+    "vidlink",
+    "vidsrcvip",
+    "vidfast",
+    "vidrock",
+    "vidrockto"
+  ],
+  "count": 20,
+  "mode": "local-residential",
+  "note": "verify never modifies servers.json; publish-servers.js is the sole writer",
+  "results": [
+    {
+      "id": "vidfast",
+      "name": "VidFast",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 2102
+    },
+    {
+      "id": "vidlink",
+      "name": "VidLink",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 2152
+    },
+    {
+      "id": "cinezo",
+      "name": "Cinezo Live",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 2183
+    },
+    {
+      "id": "vidsrcvip",
+      "name": "VidSrc TO VIP",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 2258
+    },
+    {
+      "id": "vidrock",
+      "name": "VidRock",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 3474
+    },
+    {
+      "id": "vidrockto",
+      "name": "vidrock.to",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 3516
+    }
+  ],
+  "pushedAt": "2026-12-15T03:22:15.311Z",
+  "egress": {
+    "ip": "180.166.220.34",
+    "city": "Shanghai",
+    "country": "CN",
+    "org": "AS4812 China Telecom (Group)"
+  },
+  "source": "local-verification"
+}
