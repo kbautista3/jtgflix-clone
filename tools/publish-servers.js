@@ -1,26 +1,34 @@
 'use strict';
-// 唯一的生产清单写入口：把本地验证报告合并进远端 servers.json。
+// 唯一的生产清单写入口：把"连续 N 次都通过闸门"的验证报告合并进 servers.json。
 //
-// 关键设计（P0/P1 的核心）：
-//   - verify-embeds.js 只产出报告，绝不写 servers.json
+// 设计（P0/P1 + 连续闸门）：
+//   - verify-embeds.js 只出报告，绝不写 servers.json
 //   - push-servers.js 只推报告，绝不推 servers.json
 //   - 本脚本是唯一允许 PUT data/servers.json 的地方
+//   - 默认从 GitHub 读最近 N 份报告（不可篡改），本地状态不参与判定
+//   - 连续 N 份报告里，远端所有 direct_stream 源都必须 verified + playsOn 齐全，
+//     否则拒绝发布——一次抖动不会放行，防止把好源误禁用
 //   - 字段级合并：只更新验证结果字段，保留 direct_stream / 模板 / 人工标注
-//   - 乐观锁：PUT 带 sha，冲突就重读重试，杜绝 stale write 覆盖
+//   - 乐观锁 PUT 带 sha，409 重试
 //
-// 需要 GITHUB_TOKEN（contents:write）。用法：
-//   node tools/publish-servers.js            # 用 data/local-verify-report.json
-//   REPORT=path/to/report.json node ...      # 指定报告
+// 用法：
+//   node tools/publish-servers.js                    # 用 GitHub 最近 N 份报告
+//   MIN_CONSECUTIVE=3 node tools/publish-servers.js  # 改闸门次数
+//   REPORT=local.json GATE_SKIP=1 node ...           # 本地调试（跳过远端闸门）
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const REPORT = process.env.REPORT || path.join(ROOT, 'data', 'local-verify-report.json');
 const SERVERS_REMOTE = 'data/servers.json';
+const REPORTS_DIR = 'data/reports';
 const OWNER = process.env.SYNC_OWNER || 'kbautista3';
 const REPO = process.env.SYNC_REPO || 'jtgflix-clone';
 const BRANCH = process.env.SYNC_BRANCH || 'main';
 const MAX_RETRY = Number(process.env.PUBLISH_RETRY || 3);
+const N = Number(process.env.MIN_CONSECUTIVE || 2);
+const GATE_SKIP = process.env.GATE_SKIP === '1';
+const BASE = `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
+const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}`;
 
 function loadToken() {
   if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN.trim();
@@ -31,8 +39,6 @@ function loadToken() {
   } catch {}
   return '';
 }
-
-const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${SERVERS_REMOTE}`;
 function headers(token) {
   return {
     Authorization: `Bearer ${token}`,
@@ -43,14 +49,45 @@ function headers(token) {
 }
 
 async function getRemote(h) {
-  const r = await fetch(`${API}?ref=${BRANCH}`, { headers: h });
+  const r = await fetch(`${BASE}/${SERVERS_REMOTE}?ref=${BRANCH}`, { headers: h });
   if (!r.ok) throw new Error(`读取远端 servers.json 失败: HTTP ${r.status}`);
   const j = await r.json();
-  return {
-    sha: j.sha,
-    text: Buffer.from(j.content || '', 'base64').toString('utf8'),
-    data: JSON.parse(Buffer.from(j.content || '', 'base64').toString('utf8')),
-  };
+  const text = Buffer.from(j.content || '', 'base64').toString('utf8');
+  return { sha: j.sha, text, data: JSON.parse(text) };
+}
+
+// 取 GitHub 上最近 N 份 local-verify 报告（按文件名内 ISO 时间戳倒序）。
+async function fetchReports(h, n) {
+  const r = await fetch(`${BASE}/${REPORTS_DIR}?ref=${BRANCH}`, { headers: h });
+  if (!r.ok) throw new Error(`读取报告目录失败: HTTP ${r.status}`);
+  const list = await r.json();
+  const names = list
+    .filter(x => x.type === 'file' && /^local-verify-.*\.json$/.test(x.name))
+    .map(x => x.name)
+    .sort()
+    .reverse()
+    .slice(0, n);
+  const out = [];
+  for (const name of names) {
+    const rr = await fetch(`${RAW}/${REPORTS_DIR}/${name}`, { headers: h });
+    if (!rr.ok) throw new Error(`读取报告 ${name} 失败: HTTP ${rr.status}`);
+    out.push({ name, data: await rr.json() });
+  }
+  return out;
+}
+
+// 闸门：每份报告里，远端所有直连源都必须 verified 且 movie+tv 齐全。
+function reportPasses(report, directIds) {
+  const byId = new Map((report.results || []).map(r => [r.id, r]));
+  const failed = [];
+  for (const id of directIds) {
+    const r = byId.get(id);
+    const plays = (r && r.playsOn) || [];
+    if (!r || !r.verified || !plays.includes('movie') || !plays.includes('tv')) {
+      failed.push(id);
+    }
+  }
+  return { ok: failed.length === 0, failed };
 }
 
 // 字段级合并：远端为基底，报告只覆盖"验证结果字段"，保留人工/客户端标注。
@@ -69,9 +106,8 @@ function merge(remoteData, report) {
       lastCheck: now,
     };
   });
-  const merged = { ...remoteData, sources, updatedAt: new Date().toISOString(),
-                   generatedBy: 'publish-servers.js (field-level merge)' };
-  return merged;
+  return { ...remoteData, sources, updatedAt: new Date().toISOString(),
+           generatedBy: 'publish-servers.js (gated field-level merge)' };
 }
 
 function guard(remoteData, merged, report) {
@@ -89,23 +125,50 @@ function guard(remoteData, merged, report) {
 (async () => {
   const token = loadToken();
   if (!token) { console.error('[publish] 缺少 GITHUB_TOKEN'); process.exit(1); }
-  if (!fs.existsSync(REPORT)) { console.error(`[publish] 报告不存在: ${REPORT}`); process.exit(1); }
-  const report = JSON.parse(fs.readFileSync(REPORT, 'utf8'));
   const h = headers(token);
 
+  const remote = await getRemote(h);
+  const directIds = (remote.data.sources || []).filter(s => s.enabled && s.direct_stream).map(s => s.id);
+  console.log(`[publish] 远端直连源 ${directIds.length} 个，闸门要求连续 ${N} 份报告全部通过`);
+
+  let mergeReport;
+  if (GATE_SKIP) {
+    if (!process.env.REPORT) { console.error('[publish] GATE_SKIP=1 时必须给 REPORT'); process.exit(1); }
+    mergeReport = JSON.parse(fs.readFileSync(process.env.REPORT, 'utf8'));
+    console.warn('[publish] GATE_SKIP=1：跳过远端连续闸门（仅调试）');
+  } else {
+    let reports;
+    try { reports = await fetchReports(h, N); }
+    catch (e) { console.error(`[publish] ${e.message}`); process.exit(3); }
+    if (reports.length < N) {
+      console.error(`[publish] 闸门拒绝：只有 ${reports.length} 份报告，需要连续 ${N} 份`);
+      process.exit(2);
+    }
+    for (const rep of reports) {
+      const res = reportPasses(rep.data, directIds);
+      if (!res.ok) {
+        console.error(`[publish] 闸门拒绝：报告 ${rep.name} 未通过直连源: ${res.failed.join(', ')}`);
+        process.exit(2);
+      }
+      console.log(`[publish]   报告 ${rep.name} 通过`);
+    }
+    mergeReport = reports[0].data;  // 最新那份
+  }
+
   for (let attempt = 1; attempt <= MAX_RETRY; attempt++) {
-    const remote = await getRemote(h);
-    const merged = merge(remote.data, report);
+    // 重读远端，保证 sha 最新（闸门期间可能有人推送）
+    const fresh = await getRemote(h);
+    const merged = merge(fresh.data, mergeReport);
     let stats;
-    try { stats = guard(remote.data, merged, report); }
+    try { stats = guard(fresh.data, merged, mergeReport); }
     catch (e) { console.error(`[publish] 闸门拒绝: ${e.message}`); process.exit(2); }
 
     const content = Buffer.from(JSON.stringify(merged, null, 2) + '\n', 'utf8').toString('base64');
-    const put = await fetch(API, {
+    const put = await fetch(`${BASE}/${SERVERS_REMOTE}`, {
       method: 'PUT', headers: h,
       body: JSON.stringify({
-        message: `chore: publish verified feed (${stats.mergedEnabled} enabled / ${stats.mergedDirect} direct) [skip ci]`,
-        content, sha: remote.sha, branch: BRANCH,
+        message: `chore: publish verified feed (${stats.mergedEnabled} enabled / ${stats.mergedDirect} direct, gate ${N}x) [skip ci]`,
+        content, sha: fresh.sha, branch: BRANCH,
       }),
     });
     if (put.ok) {
