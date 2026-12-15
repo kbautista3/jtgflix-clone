@@ -2,11 +2,11 @@
   "ok": true,
   "mode": "cloud-collect-only",
   "note": "cloud does not modify servers.json; local (residential) verification is authoritative",
-  "at": "2026-12-15T04:48:27.051Z",
+  "at": "2026-12-15T14:59:01.653Z",
   "candidates": 60,
   "prefilterPassed": 23,
   "tested": 23,
-  "verified": 4,
+  "verified": 5,
   "selected": 8,
   "keptUntested": 8,
   "prevEnabled": 14,
@@ -26,8 +26,8 @@
     "episode": "1"
   },
   "coverage": {
-    "movie": 4,
-    "tv": 4
+    "movie": 5,
+    "tv": 5
   },
   "whitelist": [
     "cinezo",
@@ -43,7 +43,7 @@
       "name": "VidFast",
       "verified": false,
       "playsOn": [],
-      "latencyMs": 4538
+      "latencyMs": 4611
     },
     {
       "id": "vidnest",
@@ -53,14 +53,7 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 4669
-    },
-    {
-      "id": "vidsrcvip",
-      "name": "VidSrc TO VIP",
-      "verified": false,
-      "playsOn": [],
-      "latencyMs": 4717
+      "latencyMs": 4754
     },
     {
       "id": "vidnestpro",
@@ -70,31 +63,31 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 4722
+      "latencyMs": 4759
     },
     {
-      "id": "cinezo",
-      "name": "Cinezo Live",
+      "id": "vidsrcvip",
+      "name": "VidSrc TO VIP",
       "verified": false,
       "playsOn": [],
-      "latencyMs": 4752
+      "latencyMs": 4774
     },
     {
       "id": "vidlink",
       "name": "VidLink Pro",
       "verified": false,
       "playsOn": [],
-      "latencyMs": 4821
+      "latencyMs": 4862
     },
     {
-      "id": "vidrockto",
-      "name": "vidrock.to",
+      "id": "cinezo",
+      "name": "Cinezo Live",
       "verified": true,
       "playsOn": [
         "movie",
         "tv"
       ],
-      "latencyMs": 5694
+      "latencyMs": 5118
     },
     {
       "id": "vidrock",
@@ -104,7 +97,17 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 6131
+      "latencyMs": 5869
+    },
+    {
+      "id": "vidrockto",
+      "name": "vidrock.to",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 5941
     }
   ]
 }
