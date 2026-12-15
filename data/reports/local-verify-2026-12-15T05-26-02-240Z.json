@@ -1,0 +1,149 @@
+{
+  "at": "2026-12-15T05:27:37.945Z",
+  "candidates": 60,
+  "prefilterPassed": 20,
+  "tested": 20,
+  "verified": 8,
+  "selected": 11,
+  "keptUntested": 9,
+  "prevEnabled": 14,
+  "floor": 14,
+  "minRequired": 2,
+  "samples": {
+    "movies": [
+      "550",
+      "27205"
+    ],
+    "tvs": [
+      "1399"
+    ],
+    "season": "1",
+    "episode": "1"
+  },
+  "coverage": {
+    "movie": 8,
+    "tv": 8
+  },
+  "whitelist": [
+    "cinezo",
+    "vidlink",
+    "vidsrcvip",
+    "vidfast",
+    "vidrock",
+    "vidrockto"
+  ],
+  "count": 20,
+  "mode": "local-residential",
+  "note": "verify never modifies servers.json; publish-servers.js is the sole writer",
+  "results": [
+    {
+      "id": "vidnest",
+      "name": "VidNest",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 4866
+    },
+    {
+      "id": "vidnestpro",
+      "name": "vidnest.pro",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 4893
+    },
+    {
+      "id": "vidlink",
+      "name": "VidLink Pro",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 5063
+    },
+    {
+      "id": "vidfast",
+      "name": "VidFast",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 5436
+    },
+    {
+      "id": "vidsrcvip",
+      "name": "VidSrc TO VIP",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 5455
+    },
+    {
+      "id": "cinezo",
+      "name": "Cinezo Live",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 5520
+    },
+    {
+      "id": "vidfastnet",
+      "name": "vidfast.net",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 5863
+    },
+    {
+      "id": "vidfastpro",
+      "name": "vidfast.pro",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 5879
+    },
+    {
+      "id": "vidfastin",
+      "name": "vidfast.in",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 5941
+    },
+    {
+      "id": "vidrockto",
+      "name": "vidrock.to",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 6222
+    },
+    {
+      "id": "vidrock",
+      "name": "VidRock",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 6382
+    }
+  ],
+  "pushedAt": "2026-12-15T05:27:38.924Z",
+  "egress": {
+    "ip": "180.166.220.34",
+    "city": "Shanghai",
+    "country": "CN",
+    "org": "AS4812 China Telecom (Group)"
+  },
+  "source": "local-verification"
+}
