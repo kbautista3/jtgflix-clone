@@ -45,3 +45,6 @@ carry `"direct_stream": true` so the TV app classifies them as 直连 (native Ex
 WebView page playback. Total: 20 sources, 14 enabled, **11 direct** (goal was 10).
 
 > Embed sources are third-party public services; availability/ads/geo vary — that's why this runs daily.
+
+
+Direct-source audit (2026-12-15): re-verified all 11 direct sources with headless Chromium on both proxy (xray/SG) and direct (CN Telecom) paths — m3u8 discovery was identical. Added **VidRock** (`vidrock.net` + mirror `vidrock.to`), a distinct upstream resolving a plain `.m3u8` on planetaryodyssey.xyz with per-TMDB-id hashes. The feed now carries `"direct_stream": true` on all 11 direct entries so the TV app uses native ExoPlayer. `push-servers.js` refuses stale local copies to prevent reverting the feed. Total: 20 sources, 14 enabled, 11 direct.
