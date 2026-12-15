@@ -1,12 +1,22 @@
 'use strict';
-// 本地验证完成后，把 data/servers.json 通过 GitHub API 推回仓库。
-// 需要 GITHUB_TOKEN（contents:write）。可放环境变量或 .env.local。
-// 用法: node tools/push-servers.js
+// P0: 只推送"本地验证报告"到 GitHub，绝不再推送 servers.json。
+//
+// 职责边界（与 publish-servers.js 配对）：
+//   - 本脚本: local-verify-report.json -> data/reports/<name>.json（只追加，不覆盖生产数据）
+//   - publish-servers.js: 报告 -> 合并进 data/servers.json（唯一的生产写入口）
+//   - 本地再_VALIDATE: 推送后远端报告带 sha，可追溯、可对账
+//
+// 需要 GITHUB_TOKEN（contents:write）。用法：
+//   node tools/push-servers.js
+//   REPORT=path.json NAME=my-run node tools/push-servers.js
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const FILE = path.join(ROOT, 'data', 'servers.json');
+const REPORT = process.env.REPORT || path.join(ROOT, 'data', 'local-verify-report.json');
+const NAME = (process.env.NAME || path.basename(REPORT, '.json')).replace(/[^a-zA-Z0-9_.-]/g, '_');
+const REMOTE_DIR = 'data/reports';
+const REMOTE_PATH = `${REMOTE_DIR}/${NAME}.json`;
 const OWNER = process.env.SYNC_OWNER || 'kbautista3';
 const REPO = process.env.SYNC_REPO || 'jtgflix-clone';
 const BRANCH = process.env.SYNC_BRANCH || 'main';
@@ -21,87 +31,60 @@ function loadToken() {
   return '';
 }
 
-
-// ANTI-STALE-GUARD-v1
-// Refuse to overwrite the remote feed with a stale local copy. This repo's CI
-// runs CLOUD_MODE=1 (never writes servers.json), so an authoritative update can
-// only come from a residential/local verification. If the local file is missing
-// sources or direct_stream flags that the remote has, someone forgot to run
-// `sync:github` first — abort instead of silently reverting the feed.
-async function assertNotStale(content, data, headers, api, BRANCH) {
-  const gr = await fetch(`${api}?ref=${BRANCH}`, { headers });
-  if (!gr.ok) return; // GET failure already reported by caller path
-  const remote = await gr.json();
-  const remoteText = Buffer.from(remote.content || '', 'base64').toString('utf8');
-  let rf;
-  try { rf = JSON.parse(remoteText); } catch { return; }
-  const localById = new Map((data.sources || []).map(s => [s.id, s]));
-  const missing = (rf.sources || []).filter(rs => !localById.has(rs.id)).map(rs => rs.id);
-  const lostDirect = (rf.sources || [])
-    .filter(rs => rs.direct_stream && localById.get(rs.id) && !localById.get(rs.id).direct_stream)
-    .map(rs => rs.id);
-  if (missing.length || lostDirect.length) {
-    console.error('[push] 本地清单落后于远端，拒绝覆盖（先跑 npm run sync:github）');
-    if (missing.length) console.error('  remote 有而 local 缺:', missing.join(', '));
-    if (lostDirect.length) console.error('  remote 直连标记在 local 丢失:', lostDirect.join(', '));
-    process.exit(2);
-  }
-}
-
 (async () => {
   const token = loadToken();
-  if (!token) {
-    console.error('[push] 缺少 GITHUB_TOKEN（在 .env.local 加一行 GITHUB_TOKEN=ghp_xxx，需 contents:write）');
-    process.exit(1);
+  if (!token) { console.error('[push-report] 缺少 GITHUB_TOKEN'); process.exit(1); }
+  if (!fs.existsSync(REPORT)) { console.error(`[push-report] 报告不存在: ${REPORT}`); process.exit(1); }
+
+  const raw = fs.readFileSync(REPORT, 'utf8');
+  let report;
+  try { report = JSON.parse(raw); }
+  catch (e) { console.error(`[push-report] 报告不是合法 JSON: ${e.message}`); process.exit(1); }
+  if (!report.results || !Array.isArray(report.results)) {
+    console.error('[push-report] 报告缺 results 数组，拒绝推送'); process.exit(1);
   }
-  if (!fs.existsSync(FILE)) {
-    console.error('[push] data/servers.json 不存在');
-    process.exit(1);
-  }
-  const content = fs.readFileSync(FILE, 'utf8');
-  const data = JSON.parse(content);
-  if (!Array.isArray(data.sources) || data.sources.length < 3) {
-    console.error('[push] servers.json 源数量异常，拒绝推送');
-    process.exit(1);
-  }
-  const b64 = Buffer.from(content, 'utf8').toString('base64');
-  const api = `https://api.github.com/repos/${OWNER}/${REPO}/contents/data/servers.json`;
+
+  // 给报告盖上网络身份，便于对账"本地 VPN 环境真实测试"。
+  let egress = null;
+  try {
+    const c = new AbortController();
+    const t = setTimeout(() => c.abort(), 6000);
+    const r = await fetch('https://ipinfo.io/json', { signal: c.signal });
+    if (r.ok) { const j = await r.json(); egress = { ip: j.ip, city: j.city, country: j.country, org: j.org }; }
+    clearTimeout(t);
+  } catch {}
+  const stamped = { ...report, pushedAt: new Date().toISOString(), egress, source: 'local-verification' };
+  const content = Buffer.from(JSON.stringify(stamped, null, 2) + '\n', 'utf8').toString('base64');
+
+  const api = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${REMOTE_PATH}`;
   const headers = {
     Authorization: `Bearer ${token}`,
     Accept: 'application/vnd.github+json',
-    'User-Agent': 'jtgflix-local-push',
+    'User-Agent': 'jtgflix-push-report',
     'Content-Type': 'application/json',
   };
 
+  // 报告是只追加的：若同名已存在且有内容，默认拒绝覆盖（除非 ALLOW_OVERWRITE=1）。
   const getRes = await fetch(`${api}?ref=${BRANCH}`, { headers });
-  if (!getRes.ok) {
-    console.error(`[push] 读取远端失败: HTTP ${getRes.status}`);
-    process.exit(1);
-  }
-  const remote = await getRes.json();
-  const remoteText = Buffer.from(remote.content || '', 'base64').toString('utf8');
-  await assertNotStale(content, data, headers, api, BRANCH);
-  if (remoteText.trim() === content.trim()) {
-    console.log('[push] 远端已是同一版本，无需推送');
-    return;
+  let existingSha = null;
+  if (getRes.ok) {
+    const j = await getRes.json();
+    existingSha = j.sha;
+    if (process.env.ALLOW_OVERWRITE !== '1') {
+      console.error(`[push-report] 远端报告 ${REMOTE_PATH} 已存在，拒绝覆盖（换 NAME 或 ALLOW_OVERWRITE=1）`);
+      process.exit(3);
+    }
+  } else if (getRes.status !== 404) {
+    console.error(`[push-report] 检查远端失败: HTTP ${getRes.status}`); process.exit(1);
   }
 
-  const enabled = data.sources.filter((s) => s.enabled !== false).length;
-  const putRes = await fetch(api, {
-    method: 'PUT',
-    headers,
-    body: JSON.stringify({
-      message: `chore: local verify update (${enabled} enabled) [skip ci]`,
-      content: b64,
-      sha: remote.sha,
-      branch: BRANCH,
-    }),
-  });
+  const body = { message: `chore: local verify report ${NAME} [skip ci]`, content, branch: BRANCH };
+  if (existingSha) body.sha = existingSha;
+  const putRes = await fetch(api, { method: 'PUT', headers, body: JSON.stringify(body) });
   if (!putRes.ok) {
     const t = await putRes.text();
-    console.error(`[push] 推送失败: HTTP ${putRes.status} ${t.slice(0, 200)}`);
-    process.exit(1);
+    console.error(`[push-report] 推送失败 HTTP ${putRes.status}: ${t.slice(0, 200)}`); process.exit(1);
   }
   const out = await putRes.json();
-  console.log(`[push] 已推送: ${data.sources.length} 源 / ${enabled} 启用，commit ${out.commit && out.commit.sha ? out.commit.sha.slice(0, 7) : '?'}`);
+  console.log(`[push-report] 已推送报告 ${REMOTE_PATH}${egress ? ` (egress ${egress.ip} ${egress.country})` : ''}, commit ${out.commit && out.commit.sha ? out.commit.sha.slice(0,7) : '?'}`);
 })();

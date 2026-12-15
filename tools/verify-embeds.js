@@ -17,6 +17,9 @@ const SERVERS = path.join(ROOT, 'data', 'servers.json');
 const CAND = path.join(ROOT, 'data', 'candidates.json');
 const VERIFIED = path.join(ROOT, 'data', 'verified.json');
 const STATUS = path.join(ROOT, 'data', 'verify_status.json');
+// P1: local verification writes here ONLY. servers.json is production data and
+// must never be touched by verify; publish-servers.js is its sole writer.
+const LOCAL_REPORT = path.join(ROOT, 'data', 'local-verify-report.json');
 
 const MOVIE_IDS = String(process.env.SAMPLE_MOVIE_IDS || process.env.SAMPLE_MOVIE_ID || '550,27205')
   .split(',').map((s) => s.trim()).filter(Boolean);
@@ -226,13 +229,20 @@ async function testOne(ctx, url) {
   }
 
   if (verifiedCount < floor) {
-    fs.writeFileSync(STATUS, JSON.stringify({ ok: false, reason: `verified ${verifiedCount} < floor ${floor} (prevEnabled ${prevEnabledCount}); kept previous`, ...statusBase }, null, 2));
-    console.warn(`[KEEP] 验证通过 ${verifiedCount} < 下限 ${floor}（上一版启用 ${prevEnabledCount}），保留上一版 servers.json`);
-    process.exit(0);
+    fs.writeFileSync(STATUS, JSON.stringify({ ok: false, reason: `verified ${verifiedCount} < floor ${floor} (prevEnabled ${prevEnabledCount}); report only, servers.json untouched`, ...statusBase }, null, 2));
+    console.warn(`[REPORT-ONLY] 验证通过 ${verifiedCount} < 下限 ${floor}（上一版启用 ${prevEnabledCount}）；只出报告，servers.json 不改写`);
   }
 
-  fs.writeFileSync(SERVERS, JSON.stringify({ updatedAt: new Date().toISOString(), generatedBy: 'verify-embeds.js', sources: finalSources }, null, 2));
-  fs.writeFileSync(VERIFIED, JSON.stringify({ ...statusBase, count: finalSources.length, results: selected.map((s) => ({ id: s.id, name: s.name, verified: s.verified, playsOn: s.playsOn, latencyMs: s.latencyMs })) }, null, 2));
-  fs.writeFileSync(STATUS, JSON.stringify({ ok: true, ...statusBase }, null, 2));
-  console.log(JSON.stringify({ ok: true, selected: selected.length, total: finalSources.length, coverage }));
+  // P1: NEVER write servers.json. Emit a report that publish-servers.js merges.
+  const report = {
+    ...statusBase,
+    count: finalSources.length,
+    mode: 'local-residential',
+    note: 'verify never modifies servers.json; publish-servers.js is the sole writer',
+    results: selected.map((s) => ({ id: s.id, name: s.name, verified: s.verified, playsOn: s.playsOn, latencyMs: s.latencyMs })),
+  };
+  fs.writeFileSync(LOCAL_REPORT, JSON.stringify(report, null, 2));
+  fs.writeFileSync(VERIFIED, JSON.stringify({ ...statusBase, count: finalSources.length, results: report.results }, null, 2));
+  fs.writeFileSync(STATUS, JSON.stringify({ ok: verifiedCount >= floor, ...statusBase }, null, 2));
+  console.log(JSON.stringify({ ok: true, mode: 'report-only', selected: selected.length, total: finalSources.length, coverage, report: LOCAL_REPORT }));
 })();

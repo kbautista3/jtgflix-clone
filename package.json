@@ -10,7 +10,10 @@
     "collect": "node tools/collect-embeds.js",
     "verify": "node tools/verify-embeds.js",
     "validate:servers": "node tools/validate-servers.js",
-    "servers:refresh": "node tools/collect-embeds.js && node tools/verify-embeds.js && node tools/validate-servers.js"
+    "servers:refresh": "node tools/collect-embeds.js && node tools/verify-embeds.js && node tools/validate-servers.js",
+    "sync:github": "node tools/sync-from-github.js",
+    "push:report": "node tools/push-servers.js",
+    "publish:servers": "node tools/publish-servers.js"
   },
   "dependencies": {
     "next": "^16.0.0",
