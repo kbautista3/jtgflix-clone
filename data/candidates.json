@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-14T08:56:53.078Z",
+  "updatedAt": "2026-12-15T04:46:38.106Z",
   "count": 72,
   "candidates": [
-    {
-      "id": "vidrockto",
-      "name": "vidrock.to",
-      "movie": "https://vidrock.to/embed/movie/{id}",
-      "tv": "https://vidrock.to/embed/tv/{id}/{s}/{e}",
-      "source": "seed",
-      "direct_stream": true
-    },
     {
       "id": "vidrock",
       "name": "VidRock",
       "movie": "https://vidrock.net/embed/movie/{id}",
       "tv": "https://vidrock.net/embed/tv/{id}/{s}/{e}",
+      "source": "seed",
+      "direct_stream": true
+    },
+    {
+      "id": "vidrockto",
+      "name": "vidrock.to",
+      "movie": "https://vidrock.to/embed/movie/{id}",
+      "tv": "https://vidrock.to/embed/tv/{id}/{s}/{e}",
       "source": "seed",
       "direct_stream": true
     },
@@ -485,21 +485,24 @@
       "name": "vidfast.io",
       "movie": "https://vidfast.io/movie/{id}",
       "tv": "https://vidfast.io/tv/{id}/{s}/{e}",
-      "source": "existing"
+      "source": "existing",
+      "direct_stream": true
     },
     {
       "id": "vidfastme",
       "name": "vidfast.me",
       "movie": "https://vidfast.me/movie/{id}",
       "tv": "https://vidfast.me/tv/{id}/{s}/{e}",
-      "source": "existing"
+      "source": "existing",
+      "direct_stream": true
     },
     {
       "id": "vidfastxyz",
       "name": "vidfast.xyz",
       "movie": "https://vidfast.xyz/movie/{id}",
       "tv": "https://vidfast.xyz/tv/{id}/{s}/{e}",
-      "source": "existing"
+      "source": "existing",
+      "direct_stream": true
     },
     {
       "id": "vidrift",
