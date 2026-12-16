@@ -1,0 +1,203 @@
+{
+  "at": "2026-12-16T17:28:01.426Z",
+  "candidates": 60,
+  "prefilterPassed": 25,
+  "tested": 25,
+  "verified": 11,
+  "selected": 17,
+  "keptUntested": 9,
+  "prevEnabled": 20,
+  "floor": 20,
+  "minRequired": 2,
+  "samples": {
+    "movies": [
+      "550",
+      "27205"
+    ],
+    "tvs": [
+      "1399"
+    ],
+    "season": "1",
+    "episode": "1"
+  },
+  "coverage": {
+    "movie": 11,
+    "tv": 10
+  },
+  "whitelist": [
+    "cinezo",
+    "vidlink",
+    "vidsrcvip",
+    "vidfast",
+    "vidrock",
+    "vidrockto",
+    "vidsrcparty",
+    "smashystream",
+    "vidsrcpm",
+    "vidsrcsu",
+    "vidfastpm",
+    "vidfastbz"
+  ],
+  "count": 26,
+  "mode": "local-residential",
+  "note": "verify never modifies servers.json; publish-servers.js is the sole writer",
+  "egress": {
+    "ip": "104.28.254.46",
+    "measuredBy": "playwright-browser-inherits-system-proxy"
+  },
+  "results": [
+    {
+      "id": "vidnestpro",
+      "name": "vidnest.pro",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 4913
+    },
+    {
+      "id": "vidnest",
+      "name": "VidNest",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 4924
+    },
+    {
+      "id": "vidsrcsu",
+      "name": "VidSrc SU",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 4944
+    },
+    {
+      "id": "vidfast",
+      "name": "VidFast",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 5004
+    },
+    {
+      "id": "cinezo",
+      "name": "Cinezo Live",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 5098
+    },
+    {
+      "id": "vidfastbz",
+      "name": "vidfast.bz",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 5369
+    },
+    {
+      "id": "vidfastin",
+      "name": "vidfast.in",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 5550
+    },
+    {
+      "id": "vidlink",
+      "name": "VidLink Pro",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 5633
+    },
+    {
+      "id": "vidfastnet",
+      "name": "vidfast.net",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 5682
+    },
+    {
+      "id": "vidfastpro",
+      "name": "vidfast.pro",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 5745
+    },
+    {
+      "id": "smashystream",
+      "name": "SmashyStream Player",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 5827
+    },
+    {
+      "id": "vidfastpm",
+      "name": "vidfast.pm",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 5832
+    },
+    {
+      "id": "vidrockto",
+      "name": "vidrock.to",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 6433
+    },
+    {
+      "id": "vidrock",
+      "name": "VidRock",
+      "verified": true,
+      "playsOn": [
+        "movie"
+      ],
+      "latencyMs": 6510
+    },
+    {
+      "id": "vidsrcvip",
+      "name": "VidSrc TO VIP",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 6584
+    },
+    {
+      "id": "vidsrcparty",
+      "name": "VidSrc Party",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 7053
+    },
+    {
+      "id": "vidsrcpm",
+      "name": "VidSrc PM",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 19521
+    }
+  ],
+  "pushedAt": "2026-12-16T17:28:01.967Z",
+  "source": "local-verification"
+}
