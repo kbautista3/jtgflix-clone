@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T06:21:09.000Z",
+  "updatedAt": "2026-12-16T07:34:24.000Z",
   "generatedBy": "verify-embeds.js + manual direct-source audit 2026-12-15",
   "sources": [
     {
@@ -40,10 +40,9 @@
       "id": "vidsrcsu",
       "name": "VidSrc SU",
       "enabled": true,
-      "verified": true,
+      "verified": false,
       "movie": "https://vidsrc.su/embed/movie/{id}",
       "tv": "https://vidsrc.su/embed/tv/{id}/{s}/{e}",
-      "direct_stream": true,
       "playsOn": [
         "movie",
         "tv"
@@ -51,7 +50,10 @@
       "latencyMs": 0,
       "lastCheck": 1797402069796,
       "verifiedVia": "strict-source-verify.mjs@vpn",
-      "upstream": "fuckme.dragonballzfans.xyz (mirror family)"
+      "upstream": "fuckme.dragonballzfans.xyz (mirror family)",
+      "page_type": true,
+      "note": "Demoted 2026-12-16: headless played but TV native FIRST_FRAME failed; page-type/WebView fallback only until header handling is fixed.",
+      "demotedAt": "2026-12-16T07:34:24Z"
     },
     {
       "id": "vidsrcpm",
@@ -74,10 +76,9 @@
       "id": "smashystream",
       "name": "SmashyStream Player",
       "enabled": true,
-      "verified": true,
+      "verified": false,
       "movie": "https://player.smashystream.com/playere.php?tmdb={id}",
       "tv": "https://player.smashystream.com/playere.php?tmdb={id}&season={s}&episode={e}",
-      "direct_stream": true,
       "playsOn": [
         "movie",
         "tv"
@@ -85,16 +86,18 @@
       "latencyMs": 0,
       "lastCheck": 1797402069796,
       "verifiedVia": "strict-source-verify.mjs@vpn",
-      "upstream": "anyembed.xyz -> finepulfe.xyz / img1.hscow.com (independent)"
+      "upstream": "anyembed.xyz -> finepulfe.xyz / img1.hscow.com (independent)",
+      "page_type": true,
+      "note": "Demoted 2026-12-16: headless played but TV native FIRST_FRAME failed; page-type/WebView fallback only until header handling is fixed.",
+      "demotedAt": "2026-12-16T07:34:24Z"
     },
     {
       "id": "vidsrcparty",
       "name": "VidSrc Party",
       "enabled": true,
-      "verified": true,
+      "verified": false,
       "movie": "https://vidsrc.party/embed/movie/{id}",
       "tv": "https://vidsrc.party/embed/tv/{id}/{s}/{e}",
-      "direct_stream": true,
       "playsOn": [
         "movie",
         "tv"
@@ -102,7 +105,10 @@
       "latencyMs": 0,
       "lastCheck": 1797402069796,
       "verifiedVia": "strict-source-verify.mjs@vpn",
-      "upstream": "vidsrc.party (independent)"
+      "upstream": "vidsrc.party (independent)",
+      "page_type": true,
+      "note": "Demoted 2026-12-16: headless played but TV native FIRST_FRAME failed; page-type/WebView fallback only until header handling is fixed.",
+      "demotedAt": "2026-12-16T07:34:24Z"
     },
     {
       "id": "vidrockto",

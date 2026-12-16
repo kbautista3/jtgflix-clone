@@ -24,7 +24,7 @@
       "movie": "https://vidsrc.su/embed/movie/{id}",
       "tv": "https://vidsrc.su/embed/tv/{id}/{s}/{e}",
       "source": "seed",
-      "direct_stream": true
+      "page_type": true
     },
     {
       "id": "vidsrcpm",
@@ -40,7 +40,7 @@
       "movie": "https://player.smashystream.com/playere.php?tmdb={id}",
       "tv": "https://player.smashystream.com/playere.php?tmdb={id}&season={s}&episode={e}",
       "source": "seed",
-      "direct_stream": true
+      "page_type": true
     },
     {
       "id": "vidsrcparty",
@@ -48,7 +48,7 @@
       "movie": "https://vidsrc.party/embed/movie/{id}",
       "tv": "https://vidsrc.party/embed/tv/{id}/{s}/{e}",
       "source": "seed",
-      "direct_stream": true
+      "page_type": true
     },
     {
       "id": "vidrockto",
