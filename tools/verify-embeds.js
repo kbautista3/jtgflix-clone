@@ -36,7 +36,7 @@ const CLICK_WAIT_MS = Number(process.env.CLICK_WAIT_MS || 2500);
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
 
 // 已知可用白名单：本轮没验出也强制保留（标记 verified:false）
-const WHITELIST = (process.env.PROVIDER_WHITELIST || 'cinezo,vidlink,vidsrcvip,vidfast,vidrock,vidrockto').split(',').map((s) => s.trim()).filter(Boolean);
+const WHITELIST = (process.env.PROVIDER_WHITELIST || 'cinezo,vidlink,vidsrcvip,vidfast,vidrock,vidrockto,vidsrcparty,smashystream,vidsrcpm,vidsrcsu,vidfastpm,vidfastbz').split(',').map((s) => s.trim()).filter(Boolean);
 
 const PARKED = /(for sale|has expired|domain may be|buy this domain|this domain|域名.*(出售|转让|过期)|网站.*(出售|转让)|配资)/i;
 const GAMB = /(澳门|博彩|娱乐场|注册送|棋牌|彩票|尊龙|太阳城|威尼斯|真人视讯|捕鱼|投注|电子游艺|首存|返水|六合彩)/;
@@ -153,6 +153,14 @@ async function testOne(ctx, url) {
       console.log((playsOn.length ? 'OK   ' : 'no   ') + String(it.name).slice(0, 18).padEnd(18) + ' [' + playsOn.join(',') + '] ' + (isFinite(latencyMs) ? latencyMs + 'ms' : ''));
     }
   }));
+  // Measure the browser's real egress BEFORE closing it (system proxy is inherited).
+  let browserEgress = null;
+  try {
+    const pg = await ctx.newPage();
+    const rr = await pg.goto('https://api.ipify.org?format=json', { timeout: 8000 }).catch(() => null);
+    if (rr) browserEgress = JSON.parse(await rr.text()).ip;
+    await pg.close().catch(() => {});
+  } catch {}
   await browser.close();
 
   const now = Date.now();
@@ -234,11 +242,13 @@ async function testOne(ctx, url) {
   }
 
   // P1: NEVER write servers.json. Emit a report that publish-servers.js merges.
+  // browserEgress was measured above, before browser.close().
   const report = {
     ...statusBase,
     count: finalSources.length,
     mode: 'local-residential',
     note: 'verify never modifies servers.json; publish-servers.js is the sole writer',
+    egress: browserEgress ? { ip: browserEgress, measuredBy: 'playwright-browser-inherits-system-proxy' } : null,
     results: selected.map((s) => ({ id: s.id, name: s.name, verified: s.verified, playsOn: s.playsOn, latencyMs: s.latencyMs })),
   };
   fs.writeFileSync(LOCAL_REPORT, JSON.stringify(report, null, 2));

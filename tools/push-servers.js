@@ -44,15 +44,19 @@ function loadToken() {
     console.error('[push-report] 报告缺 results 数组，拒绝推送'); process.exit(1);
   }
 
-  // 给报告盖上网络身份，便于对账"本地 VPN 环境真实测试"。
-  let egress = null;
-  try {
-    const c = new AbortController();
-    const t = setTimeout(() => c.abort(), 6000);
-    const r = await fetch('https://ipinfo.io/json', { signal: c.signal });
-    if (r.ok) { const j = await r.json(); egress = { ip: j.ip, city: j.city, country: j.country, org: j.org }; }
-    clearTimeout(t);
-  } catch {}
+  // egress MUST come from the verifier's own browser (the path that actually
+  // tested playback). Node fetch here ignores the system proxy and would stamp
+  // a misleading CN IP, so never overwrite a report that already carries egress.
+  let egress = report.egress || null;
+  if (!egress) {
+    try {
+      const c = new AbortController();
+      const t = setTimeout(() => c.abort(), 6000);
+      const r = await fetch('https://ipinfo.io/json', { signal: c.signal });
+      if (r.ok) { const j = await r.json(); egress = { ip: j.ip, city: j.city, country: j.country, org: j.org, measuredBy: 'push-script-fetch-no-proxy' }; }
+      clearTimeout(t);
+    } catch {}
+  }
   const stamped = { ...report, pushedAt: new Date().toISOString(), egress, source: 'local-verification' };
   const content = Buffer.from(JSON.stringify(stamped, null, 2) + '\n', 'utf8').toString('base64');
 

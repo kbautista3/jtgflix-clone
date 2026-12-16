@@ -1,0 +1,714 @@
+{
+  "testedAt": "2026-12-16T06:18:36.349Z",
+  "proxy": "http://127.0.0.1:10808",
+  "egress": "104.28.254.46",
+  "ids": [
+    "550",
+    "27205"
+  ],
+  "tv": [
+    "1399",
+    "1",
+    "1"
+  ],
+  "results": [
+    {
+      "id": "vidsrc-pm",
+      "name": "vidsrc.pm",
+      "movie": [
+        {
+          "status": 200,
+          "playing": true,
+          "m3u8": 5,
+          "sample": {
+            "u": "https://layoutofnon.lol/proxy?url=https%3A%2F%2Ffuckme.dragonballzfans.xyz%2Fae17983e3c0fadb1bb0a2dc401293720%2Fbffe523da2764124721d5df366ce358b.m3u8&data=T3JpZ2luPWh0dHBzOi8vaGV4YS5zdXxSZWZlcmVyPWh0d",
+            "ct": "application/vnd.apple.mpegurl"
+          }
+        },
+        {
+          "status": 200,
+          "playing": true,
+          "m3u8": 5,
+          "sample": {
+            "u": "https://layoutofnon.lol/proxy?url=https%3A%2F%2Ffuckme.dragonballzfans.xyz%2F7d9f3a78fd68c0b8c0ab89688cc60b2e%2Fa4d7544f06d251fe2e30018586894464.m3u8&data=T3JpZ2luPWh0dHBzOi8vaGV4YS5zdXxSZWZlcmVyPWh0d",
+            "ct": "application/vnd.apple.mpegurl"
+          }
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": false,
+        "m3u8": 4,
+        "sample": {
+          "u": "https://layoutofnon.lol/proxy?url=https%3A%2F%2Ffuckme.dragonballzfans.xyz%2F52ff8d06d22a7988a15a525b765b448e%2F43dd5ed1326039b8bacaaf15daf20674.m3u8&data=T3JpZ2luPWh0dHBzOi8vaGV4YS5zdXxSZWZlcmVyPWh0d",
+          "ct": "application/vnd.apple.mpegurl"
+        }
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 2,
+      "distinct": true,
+      "confirmed": true
+    },
+    {
+      "id": "vidsrc-su",
+      "name": "vidsrc.su",
+      "movie": [
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 3,
+          "sample": {
+            "u": "https://fuckme.dragonballzfans.xyz/ae17983e3c0fadb1bb0a2dc401293720/bffe523da2764124721d5df366ce358b.m3u8",
+            "ct": "application/x-mpegurl"
+          }
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 3,
+          "sample": {
+            "u": "https://fuckme.dragonballzfans.xyz/7d9f3a78fd68c0b8c0ab89688cc60b2e/a4d7544f06d251fe2e30018586894464.m3u8",
+            "ct": "application/x-mpegurl"
+          }
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": true,
+        "m3u8": 3,
+        "sample": {
+          "u": "https://fuckme.dragonballzfans.xyz/52ff8d06d22a7988a15a525b765b448e/43dd5ed1326039b8bacaaf15daf20674.m3u8",
+          "ct": "application/x-mpegurl"
+        }
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 2,
+      "distinct": true,
+      "confirmed": true
+    },
+    {
+      "id": "vidsrc2-ru",
+      "name": "vidsrc2.ru",
+      "movie": [
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "vidsrc-sh",
+      "name": "VidSrc .sh",
+      "movie": [
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "vidsrc-ir",
+      "name": "vidsrc.ir",
+      "movie": [
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "vidsrc-party",
+      "name": "vidsrc.party",
+      "movie": [
+        {
+          "status": 200,
+          "playing": true,
+          "m3u8": 1,
+          "sample": {
+            "u": "https://vidsrc.party/v/I0e_vyJryIIKunSU/stream",
+            "ct": "application/vnd.apple.mpegurl"
+          }
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 1,
+          "sample": {
+            "u": "https://vidsrc.party/v/-coKfYH2a78b1VKn/stream",
+            "ct": "application/vnd.apple.mpegurl"
+          }
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": true,
+        "m3u8": 4,
+        "sample": {
+          "u": "https://vidsrc.party/v/vUF-wfhwgZJ_ORia/stream",
+          "ct": "application/vnd.apple.mpegurl"
+        }
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 2,
+      "distinct": true,
+      "confirmed": true
+    },
+    {
+      "id": "vidfast-pm",
+      "name": "vidfast.pm",
+      "movie": [
+        {
+          "status": 200,
+          "playing": true,
+          "m3u8": 3,
+          "sample": {
+            "u": "https://vidfast.vc/_protection/v3/YfOwmbyNTm_aP72U_P1Y8CBk7TjEd9MiyvMutyC47qU/YFdKazsGUx0RXjuOJ13gFa/manifest.vfm",
+            "ct": "application/octet-stream"
+          }
+        },
+        {
+          "status": 200,
+          "playing": true,
+          "m3u8": 3,
+          "sample": {
+            "u": "https://vidfast.vc/_protection/v3/YfOwmbyNTm_aP72U_P1Y8CBk7TjEd9MiyvMutyC47qU/YFdKazsGUx0RXjuOJ13gFa/manifest.vfm",
+            "ct": "application/octet-stream"
+          }
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": true,
+        "m3u8": 3,
+        "sample": {
+          "u": "https://vidfast.vc/_protection/v3/YfOwmbyNTm_aP72U_P1Y8CBk7TjEd9MiyvMutyC47qU/YFdKazsGUx0RXjuOJ13gFa/manifest.vfm",
+          "ct": "application/octet-stream"
+        }
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 2,
+      "distinct": false,
+      "confirmed": true
+    },
+    {
+      "id": "vidsrc-gd",
+      "name": "vidsrc.gd",
+      "movie": [
+        {
+          "status": 403,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 403,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 403,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "vidfast-bz",
+      "name": "vidfast.bz",
+      "movie": [
+        {
+          "status": 200,
+          "playing": true,
+          "m3u8": 3,
+          "sample": {
+            "u": "https://vidcore.io/_protection/v3/ZBUz7lythQnCCITZokpCDySa9gUZAdlT7gR_M8vtFWY/5X5b5v58F9KiG-4JzDmDBL/manifest.vfm",
+            "ct": "application/octet-stream"
+          }
+        },
+        {
+          "status": 200,
+          "playing": true,
+          "m3u8": 3,
+          "sample": {
+            "u": "https://vidcore.io/_protection/v3/ZBUz7lythQnCCITZokpCDySa9gUZAdlT7gR_M8vtFWY/5X5b5v58F9KiG-4JzDmDBL/manifest.vfm",
+            "ct": "application/octet-stream"
+          }
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": true,
+        "m3u8": 3,
+        "sample": {
+          "u": "https://vidcore.io/_protection/v3/ZBUz7lythQnCCITZokpCDySa9gUZAdlT7gR_M8vtFWY/5X5b5v58F9KiG-4JzDmDBL/manifest.vfm",
+          "ct": "application/octet-stream"
+        }
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 2,
+      "distinct": false,
+      "confirmed": true
+    },
+    {
+      "id": "vidsrc-bz",
+      "name": "vidsrc.bz",
+      "movie": [
+        {
+          "status": 0,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 0,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 0,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "smashystream-player",
+      "name": "SmashyStream player",
+      "movie": [
+        {
+          "status": 200,
+          "playing": true,
+          "m3u8": 3,
+          "sample": {
+            "u": "https://api.anyembed.xyz/api/proxy?url=https%3A%2F%2Ffree.finepulfe.xyz%2Fmovies%2F550-n4lvc%2Fmaster.m3u8&headers=%7B%22Referer%22%3A%22https%3A%2F%2Fpurstream.now%2F%22%2C%22User-Agent%22%3A%22Mozil",
+            "ct": "application/vnd.apple.mpegurl"
+          }
+        },
+        {
+          "status": 200,
+          "playing": true,
+          "m3u8": 1,
+          "sample": {
+            "u": "https://api.anyembed.xyz/api/proxy?url=https%3A%2F%2Fimg1.hscow.com%2Fhls_mps%2Fa67403cd9ac643c54c90244dba9ccede%2F720%2Findex_287.m3u8%3FExpires%3D1797412520%26KeyName%3DSignature%26Signature%3DPAlql",
+            "ct": "application/vnd.apple.mpegurl"
+          }
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": true,
+        "m3u8": 1,
+        "sample": {
+          "u": "https://api.anyembed.xyz/api/proxy?url=https%3A%2F%2Fimg1.hscow.com%2Fhls_mps%2F7db09f7d75fb9f4e82e5c94a5c2cbf31eec22c56%2F720%2Findex_287.m3u8%3FExpires%3D1797404182%26KeyName%3DSignature%26Signature",
+          "ct": "application/vnd.apple.mpegurl"
+        }
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 2,
+      "distinct": true,
+      "confirmed": true
+    },
+    {
+      "id": "autoembed-co",
+      "name": "AutoEmbed.co",
+      "movie": [
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "nontongo",
+      "name": "NontonGo.win",
+      "movie": [
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "moviesapi-to",
+      "name": "MoviesAPI.to",
+      "movie": [
+        {
+          "status": 0,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 0,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 0,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "frembed-icu",
+      "name": "Frembed.icu",
+      "movie": [
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "vidcore-org",
+      "name": "VidCore.org",
+      "movie": [
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 0,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "embedwave",
+      "name": "EmbedWave",
+      "movie": [
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "bingeapi",
+      "name": "BingeAPI",
+      "movie": [
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "embedmaster",
+      "name": "EmbedMaster",
+      "movie": [
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "vaplayer",
+      "name": "VaPlayer path",
+      "movie": [
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "vaplayer-q",
+      "name": "VaPlayer query",
+      "movie": [
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "superflixapi",
+      "name": "SuperFlixAPI",
+      "movie": [
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 200,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 200,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    },
+    {
+      "id": "new-vidnest",
+      "name": "new.vidnest.fun",
+      "movie": [
+        {
+          "status": 522,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        },
+        {
+          "status": 522,
+          "playing": false,
+          "m3u8": 0,
+          "sample": null
+        }
+      ],
+      "tv": {
+        "status": 522,
+        "playing": false,
+        "m3u8": 0,
+        "sample": null
+      },
+      "egress": "104.28.254.46",
+      "movieOk": 0,
+      "distinct": false,
+      "confirmed": false
+    }
+  ]
+}

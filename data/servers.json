@@ -1,7 +1,109 @@
 {
-  "updatedAt": "2026-12-15T02:57:37.000Z",
+  "updatedAt": "2026-12-16T06:21:09.000Z",
   "generatedBy": "verify-embeds.js + manual direct-source audit 2026-12-15",
   "sources": [
+    {
+      "id": "vidfastbz",
+      "name": "vidfast.bz",
+      "enabled": true,
+      "verified": true,
+      "movie": "https://vidfast.bz/movie/{id}",
+      "tv": "https://vidfast.bz/tv/{id}/{s}/{e}",
+      "direct_stream": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 0,
+      "lastCheck": 1797402069796,
+      "verifiedVia": "strict-source-verify.mjs@vpn",
+      "upstream": "vidcore.io (mirror family)"
+    },
+    {
+      "id": "vidfastpm",
+      "name": "vidfast.pm",
+      "enabled": true,
+      "verified": true,
+      "movie": "https://vidfast.pm/movie/{id}",
+      "tv": "https://vidfast.pm/tv/{id}/{s}/{e}",
+      "direct_stream": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 0,
+      "lastCheck": 1797402069796,
+      "verifiedVia": "strict-source-verify.mjs@vpn",
+      "upstream": "vidfast.vc (mirror family)"
+    },
+    {
+      "id": "vidsrcsu",
+      "name": "VidSrc SU",
+      "enabled": true,
+      "verified": true,
+      "movie": "https://vidsrc.su/embed/movie/{id}",
+      "tv": "https://vidsrc.su/embed/tv/{id}/{s}/{e}",
+      "direct_stream": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 0,
+      "lastCheck": 1797402069796,
+      "verifiedVia": "strict-source-verify.mjs@vpn",
+      "upstream": "fuckme.dragonballzfans.xyz (mirror family)"
+    },
+    {
+      "id": "vidsrcpm",
+      "name": "VidSrc PM",
+      "enabled": true,
+      "verified": true,
+      "movie": "https://vidsrc.pm/embed/movie/{id}",
+      "tv": "https://vidsrc.pm/embed/tv/{id}/{s}/{e}",
+      "direct_stream": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 0,
+      "lastCheck": 1797402069796,
+      "verifiedVia": "strict-source-verify.mjs@vpn",
+      "upstream": "fuckme.dragonballzfans.xyz (mirror family)"
+    },
+    {
+      "id": "smashystream",
+      "name": "SmashyStream Player",
+      "enabled": true,
+      "verified": true,
+      "movie": "https://player.smashystream.com/playere.php?tmdb={id}",
+      "tv": "https://player.smashystream.com/playere.php?tmdb={id}&season={s}&episode={e}",
+      "direct_stream": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 0,
+      "lastCheck": 1797402069796,
+      "verifiedVia": "strict-source-verify.mjs@vpn",
+      "upstream": "anyembed.xyz -> finepulfe.xyz / img1.hscow.com (independent)"
+    },
+    {
+      "id": "vidsrcparty",
+      "name": "VidSrc Party",
+      "enabled": true,
+      "verified": true,
+      "movie": "https://vidsrc.party/embed/movie/{id}",
+      "tv": "https://vidsrc.party/embed/tv/{id}/{s}/{e}",
+      "direct_stream": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 0,
+      "lastCheck": 1797402069796,
+      "verifiedVia": "strict-source-verify.mjs@vpn",
+      "upstream": "vidsrc.party (independent)"
+    },
     {
       "id": "vidrockto",
       "name": "vidrock.to",

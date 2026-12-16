@@ -13,6 +13,12 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 
 // 已知 TMDB embed 源种子（movie/tv 模板，占位符 {id} {s} {e}）
 const SEED = [
+  { id: 'vidsrcparty', name: 'VidSrc Party', movie: 'https://vidsrc.party/embed/movie/{id}', tv: 'https://vidsrc.party/embed/tv/{id}/{s}/{e}', direct_stream: true },
+  { id: 'smashystream', name: 'SmashyStream Player', movie: 'https://player.smashystream.com/playere.php?tmdb={id}', tv: 'https://player.smashystream.com/playere.php?tmdb={id}&season={s}&episode={e}', direct_stream: true },
+  { id: 'vidsrcpm', name: 'VidSrc PM', movie: 'https://vidsrc.pm/embed/movie/{id}', tv: 'https://vidsrc.pm/embed/tv/{id}/{s}/{e}', direct_stream: true },
+  { id: 'vidsrcsu', name: 'VidSrc SU', movie: 'https://vidsrc.su/embed/movie/{id}', tv: 'https://vidsrc.su/embed/tv/{id}/{s}/{e}', direct_stream: true },
+  { id: 'vidfastpm', name: 'vidfast.pm', movie: 'https://vidfast.pm/movie/{id}', tv: 'https://vidfast.pm/tv/{id}/{s}/{e}', direct_stream: true },
+  { id: 'vidfastbz', name: 'vidfast.bz', movie: 'https://vidfast.bz/movie/{id}', tv: 'https://vidfast.bz/tv/{id}/{s}/{e}', direct_stream: true },
   { id: 'vidrock', name: 'VidRock', movie: 'https://vidrock.net/embed/movie/{id}', tv: 'https://vidrock.net/embed/tv/{id}/{s}/{e}', direct_stream: true },
   { id: 'vidrockto', name: 'vidrock.to', movie: 'https://vidrock.to/embed/movie/{id}', tv: 'https://vidrock.to/embed/tv/{id}/{s}/{e}', direct_stream: true },
   { id: 'cinezo', name: 'Cinezo Live', movie: 'https://player.cinezo.live/embed/movie/{id}', tv: 'https://player.cinezo.live/embed/tv/{id}/{s}/{e}' },
