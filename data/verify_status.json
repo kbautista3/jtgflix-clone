@@ -1,15 +1,15 @@
 {
   "ok": true,
   "mode": "cloud-collect-only",
-  "at": "2026-12-16T03:38:15.837Z",
+  "at": "2026-12-16T09:11:11.649Z",
   "candidates": 60,
-  "prefilterPassed": 23,
-  "tested": 23,
-  "verified": 5,
-  "selected": 8,
+  "prefilterPassed": 28,
+  "tested": 28,
+  "verified": 9,
+  "selected": 14,
   "keptUntested": 8,
-  "prevEnabled": 14,
-  "floor": 14,
+  "prevEnabled": 20,
+  "floor": 20,
   "minRequired": 5,
   "samples": {
     "movies": [
@@ -25,8 +25,8 @@
     "episode": "1"
   },
   "coverage": {
-    "movie": 5,
-    "tv": 5
+    "movie": 9,
+    "tv": 9
   },
   "whitelist": [
     "cinezo",
@@ -34,6 +34,12 @@
     "vidsrcvip",
     "vidfast",
     "vidrock",
-    "vidrockto"
+    "vidrockto",
+    "vidsrcparty",
+    "smashystream",
+    "vidsrcpm",
+    "vidsrcsu",
+    "vidfastpm",
+    "vidfastbz"
   ]
 }

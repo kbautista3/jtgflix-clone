@@ -1,30 +1,20 @@
 {
-  "updatedAt": "2026-12-14T17:26:44.208Z",
-  "count": 76,
+  "updatedAt": "2026-12-16T09:09:04.410Z",
+  "count": 78,
   "candidates": [
     {
-      "id": "vidfastbz",
-      "name": "vidfast.bz",
-      "movie": "https://vidfast.bz/movie/{id}",
-      "tv": "https://vidfast.bz/tv/{id}/{s}/{e}",
-      "source": "seed",
-      "page_type": true
+      "id": "vidsrcparty",
+      "name": "VidSrc Party",
+      "movie": "https://vidsrc.party/embed/movie/{id}",
+      "tv": "https://vidsrc.party/embed/tv/{id}/{s}/{e}",
+      "source": "seed"
     },
     {
-      "id": "vidfastpm",
-      "name": "vidfast.pm",
-      "movie": "https://vidfast.pm/movie/{id}",
-      "tv": "https://vidfast.pm/tv/{id}/{s}/{e}",
-      "source": "seed",
-      "page_type": true
-    },
-    {
-      "id": "vidsrcsu",
-      "name": "VidSrc SU",
-      "movie": "https://vidsrc.su/embed/movie/{id}",
-      "tv": "https://vidsrc.su/embed/tv/{id}/{s}/{e}",
-      "source": "seed",
-      "page_type": true
+      "id": "smashystream",
+      "name": "SmashyStream Player",
+      "movie": "https://player.smashystream.com/playere.php?tmdb={id}",
+      "tv": "https://player.smashystream.com/playere.php?tmdb={id}&season={s}&episode={e}",
+      "source": "seed"
     },
     {
       "id": "vidsrcpm",
@@ -35,52 +25,41 @@
       "direct_stream": true
     },
     {
-      "id": "smashystream",
-      "name": "SmashyStream Player",
-      "movie": "https://player.smashystream.com/playere.php?tmdb={id}",
-      "tv": "https://player.smashystream.com/playere.php?tmdb={id}&season={s}&episode={e}",
-      "source": "seed",
-      "page_type": true
+      "id": "vidsrcsu",
+      "name": "VidSrc SU",
+      "movie": "https://vidsrc.su/embed/movie/{id}",
+      "tv": "https://vidsrc.su/embed/tv/{id}/{s}/{e}",
+      "source": "seed"
     },
     {
-      "id": "vidsrcparty",
-      "name": "VidSrc Party",
-      "movie": "https://vidsrc.party/embed/movie/{id}",
-      "tv": "https://vidsrc.party/embed/tv/{id}/{s}/{e}",
-      "source": "seed",
-      "page_type": true
+      "id": "vidfastpm",
+      "name": "vidfast.pm",
+      "movie": "https://vidfast.pm/movie/{id}",
+      "tv": "https://vidfast.pm/tv/{id}/{s}/{e}",
+      "source": "seed"
     },
     {
-      "id": "vidrockto",
-      "name": "vidrock.to",
-      "enabled": true,
-      "verified": true,
-      "movie": "https://vidrock.to/embed/movie/{id}",
-      "tv": "https://vidrock.to/embed/tv/{id}/{s}/{e}",
-      "latencyMs": 2759,
-      "playsOn": [
-        "movie",
-        "tv"
-      ],
-      "lastCheck": 1797303457679,
-      "direct_stream": true,
+      "id": "vidfastbz",
+      "name": "vidfast.bz",
+      "movie": "https://vidfast.bz/movie/{id}",
+      "tv": "https://vidfast.bz/tv/{id}/{s}/{e}",
       "source": "seed"
     },
     {
       "id": "vidrock",
       "name": "VidRock",
-      "enabled": true,
-      "verified": true,
       "movie": "https://vidrock.net/embed/movie/{id}",
       "tv": "https://vidrock.net/embed/tv/{id}/{s}/{e}",
-      "latencyMs": 2536,
-      "playsOn": [
-        "movie",
-        "tv"
-      ],
-      "lastCheck": 1797303457679,
-      "direct_stream": true,
-      "source": "seed"
+      "source": "seed",
+      "direct_stream": true
+    },
+    {
+      "id": "vidrockto",
+      "name": "vidrock.to",
+      "movie": "https://vidrock.to/embed/movie/{id}",
+      "tv": "https://vidrock.to/embed/tv/{id}/{s}/{e}",
+      "source": "seed",
+      "direct_stream": true
     },
     {
       "id": "cinezo",
@@ -115,16 +94,14 @@
       "name": "VidFast",
       "movie": "https://vidfast.vc/movie/{id}",
       "tv": "https://vidfast.vc/tv/{id}/{s}/{e}?autoPlay=true",
-      "source": "seed",
-      "page_type": true
+      "source": "seed"
     },
     {
       "id": "vidfastpro",
       "name": "vidfast.pro",
       "movie": "https://vidfast.pro/movie/{id}",
       "tv": "https://vidfast.pro/tv/{id}/{s}/{e}",
-      "source": "seed",
-      "page_type": true
+      "source": "seed"
     },
     {
       "id": "vidfastin",
@@ -383,8 +360,7 @@
       "name": "vidfast.net",
       "movie": "https://vidfast.net/movie/{id}",
       "tv": "https://vidfast.net/tv/{id}/{s}/{e}",
-      "source": "seed",
-      "page_type": true
+      "source": "seed"
     },
     {
       "id": "vidfastlol",
@@ -527,6 +503,20 @@
       "source": "seed"
     },
     {
+      "id": "vidsyncxyz",
+      "name": "vidsync.xyz",
+      "movie": "https://vidsync.xyz/movie/{id}",
+      "tv": "https://vidsync.xyz/tv/{id}/{s}/{e}",
+      "source": "discovered"
+    },
+    {
+      "id": "vidlinkpro",
+      "name": "vidlink.pro",
+      "movie": "https://vidlink.pro/movie/{id}",
+      "tv": "https://vidlink.pro/tv/{id}/{s}/{e}",
+      "source": "discovered"
+    },
+    {
       "id": "vidsrc",
       "name": "VidSrc",
       "movie": "https://vidsrc.xyz/embed/movie/{id}",
@@ -538,22 +528,23 @@
       "name": "vidfast.io",
       "movie": "https://vidfast.io/movie/{id}",
       "tv": "https://vidfast.io/tv/{id}/{s}/{e}",
-      "source": "existing"
+      "source": "existing",
+      "direct_stream": true
     },
     {
       "id": "vidfastme",
       "name": "vidfast.me",
       "movie": "https://vidfast.me/movie/{id}",
       "tv": "https://vidfast.me/tv/{id}/{s}/{e}",
-      "source": "existing",
-      "page_type": true
+      "source": "existing"
     },
     {
       "id": "vidfastxyz",
       "name": "vidfast.xyz",
       "movie": "https://vidfast.xyz/movie/{id}",
       "tv": "https://vidfast.xyz/tv/{id}/{s}/{e}",
-      "source": "existing"
+      "source": "existing",
+      "direct_stream": true
     },
     {
       "id": "vidrift",
