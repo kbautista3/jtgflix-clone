@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:19:38.000Z",
+  "updatedAt": "2026-12-16T08:49:34.000Z",
   "generatedBy": "verify-embeds.js + manual direct-source audit 2026-12-15",
   "sources": [
     {
@@ -71,7 +71,7 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 0,
+      "latencyMs": 8089,
       "lastCheck": 1797402069796,
       "verifiedVia": "strict-source-verify.mjs@vpn",
       "upstream": "fuckme.dragonballzfans.xyz (mirror family)"
@@ -121,7 +121,7 @@
       "verified": true,
       "movie": "https://vidrock.to/embed/movie/{id}",
       "tv": "https://vidrock.to/embed/tv/{id}/{s}/{e}",
-      "latencyMs": 2759,
+      "latencyMs": 28238,
       "playsOn": [
         "movie",
         "tv"
@@ -136,7 +136,7 @@
       "verified": true,
       "movie": "https://vidrock.net/embed/movie/{id}",
       "tv": "https://vidrock.net/embed/tv/{id}/{s}/{e}",
-      "latencyMs": 2536,
+      "latencyMs": 10024,
       "playsOn": [
         "movie",
         "tv"
@@ -165,7 +165,7 @@
       "verified": true,
       "movie": "https://vidnest.pro/movie/{id}",
       "tv": "https://vidnest.pro/tv/{id}/{s}/{e}",
-      "latencyMs": 4452,
+      "latencyMs": 13428,
       "playsOn": [
         "movie",
         "tv"
@@ -205,7 +205,7 @@
       "verified": true,
       "movie": "https://player.cinezo.live/embed/movie/{id}",
       "tv": "https://player.cinezo.live/embed/tv/{id}/{s}/{e}",
-      "latencyMs": 4654,
+      "latencyMs": 37490,
       "playsOn": [
         "movie",
         "tv"
@@ -271,7 +271,7 @@
       "verified": true,
       "movie": "https://vidfast.in/movie/{id}",
       "tv": "https://vidfast.in/tv/{id}/{s}/{e}",
-      "latencyMs": 5882,
+      "latencyMs": 35045,
       "playsOn": [
         "movie",
         "tv"
@@ -331,7 +331,7 @@
       "verified": true,
       "movie": "https://vidfast.io/movie/{id}",
       "tv": "https://vidfast.io/tv/{id}/{s}/{e}",
-      "latencyMs": 12537,
+      "latencyMs": 35615,
       "playsOn": [
         "movie",
         "tv"
@@ -363,7 +363,7 @@
       "verified": true,
       "movie": "https://vidfast.xyz/movie/{id}",
       "tv": "https://vidfast.xyz/tv/{id}/{s}/{e}",
-      "latencyMs": 6800,
+      "latencyMs": 34790,
       "playsOn": [
         "movie",
         "tv"
