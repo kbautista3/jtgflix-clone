@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T07:41:04.000Z",
+  "updatedAt": "2026-12-16T08:19:38.000Z",
   "generatedBy": "verify-embeds.js + manual direct-source audit 2026-12-15",
   "sources": [
     {
@@ -217,7 +217,7 @@
       "id": "vidfastnet",
       "name": "vidfast.net",
       "enabled": true,
-      "verified": true,
+      "verified": false,
       "movie": "https://vidfast.net/movie/{id}",
       "tv": "https://vidfast.net/tv/{id}/{s}/{e}",
       "latencyMs": 5282,
@@ -226,13 +226,15 @@
         "tv"
       ],
       "lastCheck": 1797220703287,
-      "direct_stream": true
+      "page_type": true,
+      "note": "Demoted 2026-12-16: in 12-source TV acceptance, native playback stalled (progress <=5s or no FIRST_FRAME); same upstream as vidfast.vc mirrors. Page-type/WebView fallback only.",
+      "demotedAt": "2026-12-16T08:19:38Z"
     },
     {
       "id": "vidfastpro",
       "name": "vidfast.pro",
       "enabled": true,
-      "verified": true,
+      "verified": false,
       "movie": "https://vidfast.pro/movie/{id}",
       "tv": "https://vidfast.pro/tv/{id}/{s}/{e}",
       "latencyMs": 5474,
@@ -241,13 +243,15 @@
         "tv"
       ],
       "lastCheck": 1797220703287,
-      "direct_stream": true
+      "page_type": true,
+      "note": "Demoted 2026-12-16: in 12-source TV acceptance, native playback stalled (progress <=5s or no FIRST_FRAME); same upstream as vidfast.vc mirrors. Page-type/WebView fallback only.",
+      "demotedAt": "2026-12-16T08:19:38Z"
     },
     {
       "id": "vidfast",
       "name": "VidFast",
       "enabled": true,
-      "verified": true,
+      "verified": false,
       "movie": "https://vidfast.vc/movie/{id}",
       "tv": "https://vidfast.vc/tv/{id}/{s}/{e}?autoPlay=true",
       "latencyMs": 5480,
@@ -256,7 +260,9 @@
         "tv"
       ],
       "lastCheck": 1797220703287,
-      "direct_stream": true
+      "page_type": true,
+      "note": "Demoted 2026-12-16: in 12-source TV acceptance, native playback stalled (progress <=5s or no FIRST_FRAME); same upstream as vidfast.vc mirrors. Page-type/WebView fallback only.",
+      "demotedAt": "2026-12-16T08:19:38Z"
     },
     {
       "id": "vidfastin",
@@ -337,7 +343,7 @@
       "id": "vidfastme",
       "name": "vidfast.me",
       "enabled": true,
-      "verified": true,
+      "verified": false,
       "movie": "https://vidfast.me/movie/{id}",
       "tv": "https://vidfast.me/tv/{id}/{s}/{e}",
       "latencyMs": 12658,
@@ -346,7 +352,9 @@
         "tv"
       ],
       "lastCheck": 1797220917800,
-      "direct_stream": true
+      "page_type": true,
+      "note": "Demoted 2026-12-16: in 12-source TV acceptance, native playback stalled (progress <=5s or no FIRST_FRAME); same upstream as vidfast.vc mirrors. Page-type/WebView fallback only.",
+      "demotedAt": "2026-12-16T08:19:38Z"
     },
     {
       "id": "vidfastxyz",

@@ -115,14 +115,16 @@
       "name": "VidFast",
       "movie": "https://vidfast.vc/movie/{id}",
       "tv": "https://vidfast.vc/tv/{id}/{s}/{e}?autoPlay=true",
-      "source": "seed"
+      "source": "seed",
+      "page_type": true
     },
     {
       "id": "vidfastpro",
       "name": "vidfast.pro",
       "movie": "https://vidfast.pro/movie/{id}",
       "tv": "https://vidfast.pro/tv/{id}/{s}/{e}",
-      "source": "seed"
+      "source": "seed",
+      "page_type": true
     },
     {
       "id": "vidfastin",
@@ -381,7 +383,8 @@
       "name": "vidfast.net",
       "movie": "https://vidfast.net/movie/{id}",
       "tv": "https://vidfast.net/tv/{id}/{s}/{e}",
-      "source": "seed"
+      "source": "seed",
+      "page_type": true
     },
     {
       "id": "vidfastlol",
@@ -542,7 +545,8 @@
       "name": "vidfast.me",
       "movie": "https://vidfast.me/movie/{id}",
       "tv": "https://vidfast.me/tv/{id}/{s}/{e}",
-      "source": "existing"
+      "source": "existing",
+      "page_type": true
     },
     {
       "id": "vidfastxyz",
