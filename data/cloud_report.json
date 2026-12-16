@@ -2,7 +2,7 @@
   "ok": true,
   "mode": "cloud-collect-only",
   "note": "cloud does not modify servers.json; local (residential) verification is authoritative",
-  "at": "2026-12-15T14:59:01.653Z",
+  "at": "2026-12-16T03:38:15.837Z",
   "candidates": 60,
   "prefilterPassed": 23,
   "tested": 23,
@@ -43,7 +43,7 @@
       "name": "VidFast",
       "verified": false,
       "playsOn": [],
-      "latencyMs": 4611
+      "latencyMs": 4548
     },
     {
       "id": "vidnest",
@@ -53,7 +53,14 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 4754
+      "latencyMs": 4680
+    },
+    {
+      "id": "vidsrcvip",
+      "name": "VidSrc TO VIP",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 4742
     },
     {
       "id": "vidnestpro",
@@ -63,21 +70,14 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 4759
-    },
-    {
-      "id": "vidsrcvip",
-      "name": "VidSrc TO VIP",
-      "verified": false,
-      "playsOn": [],
-      "latencyMs": 4774
+      "latencyMs": 4777
     },
     {
       "id": "vidlink",
       "name": "VidLink Pro",
       "verified": false,
       "playsOn": [],
-      "latencyMs": 4862
+      "latencyMs": 4850
     },
     {
       "id": "cinezo",
@@ -87,17 +87,7 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 5118
-    },
-    {
-      "id": "vidrock",
-      "name": "VidRock",
-      "verified": true,
-      "playsOn": [
-        "movie",
-        "tv"
-      ],
-      "latencyMs": 5869
+      "latencyMs": 4938
     },
     {
       "id": "vidrockto",
@@ -107,7 +97,17 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 5941
+      "latencyMs": 5746
+    },
+    {
+      "id": "vidrock",
+      "name": "VidRock",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 5747
     }
   ]
 }
