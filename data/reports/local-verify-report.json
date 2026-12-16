@@ -1,0 +1,220 @@
+{
+  "at": "2026-12-16T06:32:26.278Z",
+  "candidates": 60,
+  "prefilterPassed": 25,
+  "tested": 25,
+  "verified": 16,
+  "selected": 17,
+  "keptUntested": 9,
+  "prevEnabled": 20,
+  "floor": 20,
+  "minRequired": 5,
+  "samples": {
+    "movies": [
+      "550",
+      "27205",
+      "13"
+    ],
+    "tvs": [
+      "1399",
+      "94997"
+    ],
+    "season": "1",
+    "episode": "1"
+  },
+  "coverage": {
+    "movie": 16,
+    "tv": 15
+  },
+  "whitelist": [
+    "cinezo",
+    "vidlink",
+    "vidsrcvip",
+    "vidfast",
+    "vidrock",
+    "vidrockto",
+    "vidsrcparty",
+    "smashystream",
+    "vidsrcpm",
+    "vidsrcsu",
+    "vidfastpm",
+    "vidfastbz"
+  ],
+  "count": 26,
+  "mode": "local-residential",
+  "note": "verify never modifies servers.json; publish-servers.js is the sole writer",
+  "egress": {
+    "ip": "104.28.254.46",
+    "measuredBy": "playwright-browser-inherits-system-proxy"
+  },
+  "results": [
+    {
+      "id": "vidnest",
+      "name": "VidNest",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 9323
+    },
+    {
+      "id": "vidsrcparty",
+      "name": "VidSrc Party",
+      "verified": true,
+      "playsOn": [
+        "movie"
+      ],
+      "latencyMs": 9425
+    },
+    {
+      "id": "vidnestpro",
+      "name": "vidnest.pro",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 9425
+    },
+    {
+      "id": "vidsrcsu",
+      "name": "VidSrc SU",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 9441
+    },
+    {
+      "id": "vidlink",
+      "name": "VidLink Pro",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 9489
+    },
+    {
+      "id": "cinezo",
+      "name": "Cinezo Live",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 9515
+    },
+    {
+      "id": "vidsrcvip",
+      "name": "VidSrc TO VIP",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 9703
+    },
+    {
+      "id": "smashystream",
+      "name": "SmashyStream Player",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 10076
+    },
+    {
+      "id": "vidfastin",
+      "name": "vidfast.in",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 10146
+    },
+    {
+      "id": "vidfastnet",
+      "name": "vidfast.net",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 10227
+    },
+    {
+      "id": "vidfast",
+      "name": "VidFast",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 10239
+    },
+    {
+      "id": "vidfastpm",
+      "name": "vidfast.pm",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 10260
+    },
+    {
+      "id": "vidsrcpm",
+      "name": "VidSrc PM",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 10477
+    },
+    {
+      "id": "vidfastpro",
+      "name": "vidfast.pro",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 10538
+    },
+    {
+      "id": "vidrockto",
+      "name": "vidrock.to",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 10657
+    },
+    {
+      "id": "vidfastbz",
+      "name": "vidfast.bz",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 10917
+    },
+    {
+      "id": "vidrock",
+      "name": "VidRock",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 10981
+    }
+  ],
+  "pushedAt": "2026-12-16T08:49:34.227Z",
+  "source": "local-verification"
+}
