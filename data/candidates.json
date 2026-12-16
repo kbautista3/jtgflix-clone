@@ -8,7 +8,7 @@
       "movie": "https://vidfast.bz/movie/{id}",
       "tv": "https://vidfast.bz/tv/{id}/{s}/{e}",
       "source": "seed",
-      "direct_stream": true
+      "page_type": true
     },
     {
       "id": "vidfastpm",
@@ -16,7 +16,7 @@
       "movie": "https://vidfast.pm/movie/{id}",
       "tv": "https://vidfast.pm/tv/{id}/{s}/{e}",
       "source": "seed",
-      "direct_stream": true
+      "page_type": true
     },
     {
       "id": "vidsrcsu",

@@ -1,15 +1,14 @@
 {
-  "updatedAt": "2026-12-16T07:34:24.000Z",
+  "updatedAt": "2026-12-16T07:41:04.000Z",
   "generatedBy": "verify-embeds.js + manual direct-source audit 2026-12-15",
   "sources": [
     {
       "id": "vidfastbz",
       "name": "vidfast.bz",
       "enabled": true,
-      "verified": true,
+      "verified": false,
       "movie": "https://vidfast.bz/movie/{id}",
       "tv": "https://vidfast.bz/tv/{id}/{s}/{e}",
-      "direct_stream": true,
       "playsOn": [
         "movie",
         "tv"
@@ -17,16 +16,18 @@
       "latencyMs": 0,
       "lastCheck": 1797402069796,
       "verifiedVia": "strict-source-verify.mjs@vpn",
-      "upstream": "vidcore.io (mirror family)"
+      "upstream": "vidcore.io (mirror family)",
+      "page_type": true,
+      "note": "Demoted 2026-12-16: TV native FIRST_FRAME failed; page-type/WebView fallback only.",
+      "demotedAt": "2026-12-16T07:41:04Z"
     },
     {
       "id": "vidfastpm",
       "name": "vidfast.pm",
       "enabled": true,
-      "verified": true,
+      "verified": false,
       "movie": "https://vidfast.pm/movie/{id}",
       "tv": "https://vidfast.pm/tv/{id}/{s}/{e}",
-      "direct_stream": true,
       "playsOn": [
         "movie",
         "tv"
@@ -34,7 +35,10 @@
       "latencyMs": 0,
       "lastCheck": 1797402069796,
       "verifiedVia": "strict-source-verify.mjs@vpn",
-      "upstream": "vidfast.vc (mirror family)"
+      "upstream": "vidfast.vc (mirror family)",
+      "page_type": true,
+      "note": "Demoted 2026-12-16: TV native FIRST_FRAME failed; page-type/WebView fallback only.",
+      "demotedAt": "2026-12-16T07:41:04Z"
     },
     {
       "id": "vidsrcsu",
