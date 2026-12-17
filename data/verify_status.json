@@ -1,7 +1,7 @@
 {
   "ok": true,
   "mode": "cloud-collect-only",
-  "at": "2026-12-16T18:49:38.798Z",
+  "at": "2026-12-17T01:22:47.094Z",
   "candidates": 60,
   "prefilterPassed": 28,
   "tested": 28,
@@ -26,7 +26,7 @@
   },
   "coverage": {
     "movie": 7,
-    "tv": 6
+    "tv": 7
   },
   "whitelist": [
     "cinezo",
