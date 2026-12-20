@@ -1,11 +1,11 @@
 {
   "ok": true,
   "mode": "cloud-collect-only",
-  "at": "2026-12-20T14:14:23.444Z",
+  "at": "2026-12-20T23:12:06.987Z",
   "candidates": 60,
   "prefilterPassed": 27,
   "tested": 27,
-  "verified": 9,
+  "verified": 8,
   "selected": 14,
   "keptUntested": 8,
   "prevEnabled": 20,
@@ -25,7 +25,7 @@
     "episode": "1"
   },
   "coverage": {
-    "movie": 9,
+    "movie": 8,
     "tv": 7
   },
   "whitelist": [
