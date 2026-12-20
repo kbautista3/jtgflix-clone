@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-19T22:53:21.370Z",
+  "at": "2026-12-20T14:14:23.444Z",
   "candidates": 60,
   "prefilterPassed": 27,
   "tested": 27,
-  "verified": 7,
+  "verified": 9,
   "selected": 14,
   "keptUntested": 8,
   "prevEnabled": 20,
@@ -23,7 +23,7 @@
     "episode": "1"
   },
   "coverage": {
-    "movie": 7,
+    "movie": 9,
     "tv": 7
   },
   "whitelist": [
@@ -48,21 +48,14 @@
       "name": "VidFast",
       "verified": false,
       "playsOn": [],
-      "latencyMs": 4533
+      "latencyMs": 4549
     },
     {
       "id": "vidfastpm",
       "name": "vidfast.pm",
       "verified": false,
       "playsOn": [],
-      "latencyMs": 4559
-    },
-    {
-      "id": "vidfastbz",
-      "name": "vidfast.bz",
-      "verified": false,
-      "playsOn": [],
-      "latencyMs": 4664
+      "latencyMs": 4562
     },
     {
       "id": "vidnest",
@@ -72,24 +65,14 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 4698
+      "latencyMs": 4736
     },
     {
-      "id": "vidsrcvip",
-      "name": "VidSrc TO VIP",
+      "id": "vidfastbz",
+      "name": "vidfast.bz",
       "verified": false,
       "playsOn": [],
-      "latencyMs": 4704
-    },
-    {
-      "id": "vidsrcsu",
-      "name": "VidSrc SU",
-      "verified": true,
-      "playsOn": [
-        "movie",
-        "tv"
-      ],
-      "latencyMs": 4756
+      "latencyMs": 4751
     },
     {
       "id": "vidnestpro",
@@ -99,7 +82,31 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 4762
+      "latencyMs": 4767
+    },
+    {
+      "id": "vidsrcvip",
+      "name": "VidSrc TO VIP",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 4790
+    },
+    {
+      "id": "vidsrcsu",
+      "name": "VidSrc SU",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 4863
+    },
+    {
+      "id": "vidlink",
+      "name": "VidLink Pro",
+      "verified": false,
+      "playsOn": [],
+      "latencyMs": 4897
     },
     {
       "id": "cinezo",
@@ -109,14 +116,7 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 4855
-    },
-    {
-      "id": "vidlink",
-      "name": "VidLink Pro",
-      "verified": false,
-      "playsOn": [],
-      "latencyMs": 4910
+      "latencyMs": 4900
     },
     {
       "id": "smashystream",
@@ -126,24 +126,25 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 4934
+      "latencyMs": 4930
+    },
+    {
+      "id": "vidsrcparty",
+      "name": "VidSrc Party",
+      "verified": true,
+      "playsOn": [
+        "movie"
+      ],
+      "latencyMs": 5034
     },
     {
       "id": "vidsrcpm",
       "name": "VidSrc PM",
-      "verified": false,
-      "playsOn": [],
-      "latencyMs": 5064
-    },
-    {
-      "id": "vidrockto",
-      "name": "vidrock.to",
       "verified": true,
       "playsOn": [
-        "movie",
-        "tv"
+        "movie"
       ],
-      "latencyMs": 5616
+      "latencyMs": 5122
     },
     {
       "id": "vidrock",
@@ -153,14 +154,17 @@
         "movie",
         "tv"
       ],
-      "latencyMs": 5684
+      "latencyMs": 5752
     },
     {
-      "id": "vidsrcparty",
-      "name": "VidSrc Party",
-      "verified": false,
-      "playsOn": [],
-      "latencyMs": 19731
+      "id": "vidrockto",
+      "name": "vidrock.to",
+      "verified": true,
+      "playsOn": [
+        "movie",
+        "tv"
+      ],
+      "latencyMs": 5759
     }
   ]
 }
