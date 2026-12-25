@@ -1,11 +1,11 @@
 {
   "ok": true,
   "mode": "cloud-collect-only",
-  "at": "2026-12-24T15:35:41.278Z",
+  "at": "2026-12-25T00:00:03.801Z",
   "candidates": 60,
-  "prefilterPassed": 26,
-  "tested": 26,
-  "verified": 7,
+  "prefilterPassed": 25,
+  "tested": 25,
+  "verified": 8,
   "selected": 14,
   "keptUntested": 8,
   "prevEnabled": 20,
@@ -25,8 +25,8 @@
     "episode": "1"
   },
   "coverage": {
-    "movie": 7,
-    "tv": 7
+    "movie": 8,
+    "tv": 8
   },
   "whitelist": [
     "cinezo",
